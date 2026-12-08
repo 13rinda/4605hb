@@ -59,6 +59,105 @@
     object-fit: cover;     /* crops & centers face */
     object-position: center;
   }
+    /* ===== Professional profile layout ===== */
+    .pf-intro { padding-top: 80px; }
+    .pf-portrait { position: relative; max-width: 440px; margin: 0 auto; }
+    .pf-portrait::before {
+      content: ""; position: absolute; inset: 22px -22px -22px 22px;
+      border: 3px solid var(--accent-color); z-index: 0;
+    }
+    .pf-portrait img {
+      position: relative; z-index: 1; display: block; width: 100%;
+      aspect-ratio: 4 / 5; object-fit: cover; object-position: center top;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    .pf-eyebrow {
+      display: inline-block; font-family: var(--nav-font); font-size: 13px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase; color: var(--accent-color); margin-bottom: 10px;
+    }
+    .pf-name { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 700; margin: 0 0 12px; color: var(--heading-color); }
+    .pf-tagline { font-size: 1.2rem; line-height: 1.5; color: color-mix(in srgb, var(--default-color), transparent 15%); margin-bottom: 22px; }
+    .pf-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .pf-badges span {
+      display: inline-flex; align-items: center; gap: 6px; font-family: var(--nav-font); font-size: 13px; font-weight: 500;
+      padding: 6px 12px; background: color-mix(in srgb, var(--accent-color), transparent 88%);
+      border-left: 3px solid var(--accent-color); color: var(--heading-color);
+    }
+    .pf-badges i { color: var(--accent-color); }
+    .pf-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .pf-btn {
+      display: inline-block; font-family: var(--nav-font); font-weight: 500; padding: 12px 30px;
+      background: var(--accent-color); color: var(--contrast-color); border: 2px solid var(--accent-color); transition: 0.3s;
+    }
+    .pf-btn:hover { background: transparent; color: var(--accent-color); }
+    .pf-btn--ghost { background: transparent; color: var(--heading-color); border-color: color-mix(in srgb, var(--default-color), transparent 70%); }
+    .pf-btn--ghost:hover { border-color: var(--accent-color); color: var(--accent-color); }
+
+    .pf-alt { background-color: color-mix(in srgb, var(--default-color), transparent 96%); }
+
+    .pf-cred {
+      background: #fff; height: 100%; padding: 32px 26px; border-top: 3px solid var(--accent-color);
+      box-shadow: 0 0 25px rgba(0,0,0,0.06); transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .pf-cred:hover { transform: translateY(-5px); box-shadow: 0 8px 30px rgba(0,0,0,0.1); }
+    .pf-cred__icon {
+      width: 56px; height: 56px; display: flex; align-items: center; justify-content: center;
+      background: var(--accent-color); color: var(--contrast-color); font-size: 26px; margin-bottom: 20px;
+    }
+    .pf-cred h4 { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
+    .pf-cred p { font-size: 15px; margin: 0; color: color-mix(in srgb, var(--default-color), transparent 15%); }
+
+    .pf-mission { background: url(bg.png) center / cover; position: relative; padding: 90px 0; }
+    .pf-mission::before { content: ""; position: absolute; inset: 0; background: rgba(10, 16, 32, 0.82); }
+    .pf-quote { position: relative; max-width: 860px; margin: 0 auto; text-align: center; color: #fff; }
+    .pf-quote i { font-size: 48px; color: var(--accent-color); line-height: 1; }
+    .pf-quote p { font-family: var(--heading-font); font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 500; line-height: 1.4; margin: 10px 0 18px; }
+    .pf-quote span { font-family: var(--nav-font); font-size: 14px; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.7); }
+
+    .pf-area { height: 100%; padding: 30px; border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%); position: relative; transition: border-color 0.3s; }
+    .pf-area:hover { border-color: var(--accent-color); }
+    .pf-area__num { font-family: var(--heading-font); font-size: 2.4rem; font-weight: 700; color: color-mix(in srgb, var(--accent-color), transparent 40%); line-height: 1; }
+    .pf-area h4 { font-size: 1.25rem; font-weight: 700; margin: 12px 0 14px; }
+    .pf-area ul { list-style: none; padding: 0; margin: 0; }
+    .pf-area li { display: flex; gap: 8px; padding: 5px 0; font-size: 15px; }
+    .pf-area li i { color: var(--accent-color); font-size: 18px; line-height: 1.2; }
+
+    .pf-advocate {
+      display: grid; grid-template-columns: 180px 1fr; gap: 28px; align-items: center;
+      max-width: 960px; margin: 0 auto; padding: 24px; background: color-mix(in srgb, var(--default-color), transparent 96%);
+      border-left: 3px solid var(--accent-color);
+    }
+    .pf-advocate img { width: 180px; height: 220px; object-fit: cover; object-position: center 25%; display: block; }
+    .pf-advocate h3 { font-size: 1.5rem; font-weight: 700; margin: 0 0 10px; }
+    .pf-advocate p { font-size: 15px; margin: 0 0 8px; }
+    @media (max-width: 767px) {
+      .pf-advocate { grid-template-columns: 1fr; }
+      .pf-advocate img { width: 100%; height: 260px; }
+    }
+    .pf-panel { background: #fff; height: 100%; padding: 32px; box-shadow: 0 0 25px rgba(0,0,0,0.06); border-top: 3px solid var(--accent-color); }
+    .pf-panel h4 { font-size: 1.15rem; font-weight: 700; margin-bottom: 16px; }
+    .pf-panel h4 i { color: var(--accent-color); margin-right: 8px; }
+    .pf-edu { padding: 10px 0 10px 14px; border-left: 3px solid color-mix(in srgb, var(--accent-color), transparent 50%); margin-bottom: 12px; }
+    .pf-edu strong { display: block; color: var(--heading-color); }
+    .pf-edu span { font-size: 14px; color: color-mix(in srgb, var(--default-color), transparent 30%); }
+    .pf-list { list-style: none; padding: 0; margin: 0; }
+    .pf-list li { padding: 5px 0 5px 22px; position: relative; font-size: 15px; }
+    .pf-list li::before { content: "\f272"; font-family: "bootstrap-icons"; position: absolute; left: 0; color: var(--accent-color); }
+    .pf-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pf-chips span { font-family: var(--nav-font); font-size: 13px; padding: 5px 12px; background: color-mix(in srgb, var(--default-color), transparent 94%); color: var(--heading-color); }
+    .pf-venture {
+      display: flex; gap: 18px; align-items: flex-start; background: #fff; padding: 24px 26px; flex: 1;
+      border-left: 3px solid var(--accent-color); box-shadow: 0 0 25px rgba(0,0,0,0.06);
+      color: var(--default-color); transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .pf-venture:hover { transform: translateX(4px); box-shadow: 0 8px 30px rgba(0,0,0,0.1); color: var(--default-color); }
+    .pf-venture__icon {
+      flex-shrink: 0; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;
+      background: color-mix(in srgb, var(--accent-color), transparent 85%); color: var(--accent-color); font-size: 22px;
+    }
+    .pf-venture h4 { font-size: 1.15rem; font-weight: 700; margin: 0 0 6px; }
+    .pf-venture p { margin: 0; font-size: 15px; }
+    .pf-ext { font-size: 12px; color: var(--accent-color); margin-left: 4px; }
   </style>
 </head>
 
@@ -69,7 +168,10 @@
     <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
 
       <a href="index.html" class="logo d-flex align-items-center">
-        <h1 class="sitename">13rinda Inc</h1> <span>.</span>
+        <div class="logo-text">
+          <div class="d-flex align-items-center"><h1 class="sitename">13rinda Inc</h1> <span>.</span></div>
+          <small class="logo-rbq">RBQ # 5862-8967</small>
+        </div>
       </a>
 
       <nav id="navmenu" class="navmenu">
@@ -78,10 +180,8 @@
           <li><a href="about.html" class="active">About</a></li>
           <li><a href="renovation.html">Renovation</a></li>
           <li><a href="services.html">Services</a></li>
-          <li><a href="advocate.html">Community Advocate</a></li>
-          <li class="dropdown"><a href="#"><span>Building Management</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-          </li>
           <li><a href="contact.html">Contact</a></li>
+          <li><a href="client-portal.html">Client Portal</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
@@ -105,28 +205,257 @@
       </div>
     </div>
 
-    <!-- About Section -->
-    <section id="about" class="about section">
+    <!-- Profile Intro -->
+    <section id="about" class="section pf-intro">
       <div class="container">
-        <div class="row position-relative">
+        <div class="row align-items-center gy-5">
 
-          <div class="col-lg-7 about-img" data-aos="zoom-out" data-aos-delay="200">
-            <img src="me2.jpg" style="width:100%; height:auto; object-fit:contain; border-radius:8px;" alt="About Image">
+          <div class="col-lg-5" data-aos="zoom-out" data-aos-delay="100">
+            <div class="pf-portrait">
+              <img src="me2.jpg" alt="Brinda Rebekah Mailvaganam, Founder, CEO &amp; CTO of 13rinda Inc.">
+            </div>
           </div>
 
-          <div class="col-lg-7" data-aos="fade-up" data-aos-delay="100">
-            <div class="our-story">
-              <h4>About the Founder, CEO & CTO</h4>
-              <h3>Brinda Rebekah Mailvaganam</h3>
-              <p>Brinda Mailvaganam is a multidisciplinary professional with expertise in engineering, artificial intelligence, and construction. She is a Software Engineer, AI-focused Data Scientist, RBQ-Licensed General Contractor, and Generative AI Instructor, as well as the Founder of 13rinda Inc.</p>
-              <p>Through 13rinda Inc., Brinda currently leads initiatives in construction and building management, while pursuing a broader mission to integrate artificial intelligence and data-driven engineering into real estate and construction. Her work focuses on the emerging field of Construction Technology (ConTech) — bridging engineering, AI, and infrastructure to create smarter, more efficient, and sustainable building solutions.</p>
-              <p>Brinda also founded <a href="https://www.13lacksheep.com" target="_blank" rel="noopener noreferrer">13lacksheep</a>, a branch of 13rinda Inc. that focuses on acquiring unique real estate properties. She is passionate about bringing transparency to the real estate sector and is highly interested in agentic AI as a means to foster accountability, innovation, and closer integration between real estate and construction.</p>
+          <div class="col-lg-7" data-aos="fade-up" data-aos-delay="200">
+            <span class="pf-eyebrow">Founder, CEO &amp; CTO · 13rinda Inc.</span>
+            <h2 class="pf-name">Brinda Rebekah Mailvaganam</h2>
+            <p class="pf-tagline">AI Engineer and software engineer with significant experience in conversational AI, now exploring agentic systems.</p>
+
+            <div class="pf-badges">
+              <span><i class="bi bi-cpu"></i> AI Engineer</span>
+              <span><i class="bi bi-code-slash"></i> Software Engineer</span>
+              <span><i class="bi bi-chat-dots"></i> Conversational AI &amp; Data Science</span>
+              <span><i class="bi bi-mortarboard"></i> Generative AI Instructor</span>
+              <span><i class="bi bi-patch-check"></i> RBQ-Licensed General Contractor</span>
+            </div>
+
+            <p>Brinda Mailvaganam is an AI Engineer and software engineer specializing in generative AI, large language models and conversational AI. She spent more than five years building AI solutions at Nuance Communications and Microsoft. Today she works as an AI Engineer helping train frontier AI models, validating generative AI outputs and creating reliable data for leading AI labs, and teaches generative AI at Crimson Education.</p>
+            <p>She is exploring agentic systems and is pursuing a Master of Applied Computer Science, specializing in artificial intelligence, at Concordia University. Through 13rinda Inc., she brings this engineering expertise together with RBQ-licensed construction and real estate, with a mission to integrate AI and data-driven engineering into the built world.</p>
+
+            <div class="pf-actions">
+              <a href="contact.html" class="pf-btn">Work with Brinda</a>
+              <a href="#ventures" class="pf-btn pf-btn--ghost">View ventures</a>
             </div>
           </div>
 
         </div>
       </div>
-    </section>
+    </section><!-- /Profile Intro -->
+
+    <!-- Credentials -->
+    <section id="credentials" class="section pf-alt">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Credentials</h2>
+        <p>Four disciplines, one integrated approach</p>
+      </div>
+      <div class="container">
+        <div class="row gy-4">
+
+          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="pf-cred">
+              <div class="pf-cred__icon"><i class="bi bi-cpu"></i></div>
+              <h4>AI &amp; Software Engineer</h4>
+              <p>B.Eng. in Software Engineering (Concordia). Helps train frontier AI models and builds AI-powered tools and automation.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="pf-cred">
+              <div class="pf-cred__icon"><i class="bi bi-chat-dots"></i></div>
+              <h4>Conversational AI &amp; Data Science</h4>
+              <p>Over five years building conversational AI and virtual assistant solutions at Nuance and Microsoft.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+            <div class="pf-cred">
+              <div class="pf-cred__icon"><i class="bi bi-patch-check"></i></div>
+              <h4>RBQ-Licensed General Contractor</h4>
+              <p>Leads hands-on renovation and construction projects in Québec under RBQ licence # 5862-8967.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="pf-cred">
+              <div class="pf-cred__icon"><i class="bi bi-mortarboard"></i></div>
+              <h4>Generative AI Instructor</h4>
+              <p>Teaches generative AI at Crimson Education through webinars, workshops and mentoring.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section><!-- /Credentials -->
+
+    <!-- Mission -->
+    <section id="mission" class="section pf-mission">
+      <div class="container" data-aos="fade-up">
+        <div class="pf-quote">
+          <i class="bi bi-quote"></i>
+          <p>Bridging engineering, AI, and infrastructure to create smarter, more efficient, and sustainable building solutions.</p>
+          <span>Brinda’s focus: the emerging field of Construction Technology (ConTech)</span>
+        </div>
+      </div>
+    </section><!-- /Mission -->
+
+    <!-- Education & Skills -->
+    <section id="education" class="section pf-alt">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Education &amp; Skills</h2>
+        <p>Grounded in software engineering, focused on artificial intelligence</p>
+      </div>
+      <div class="container">
+        <div class="row gy-4">
+
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="pf-panel">
+              <h4><i class="bi bi-mortarboard"></i> Education</h4>
+              <div class="pf-edu">
+                <strong>Master of Applied Computer Science, specializing in Artificial Intelligence</strong>
+                <span>Concordia University · 2026 – Present</span>
+              </div>
+              <div class="pf-edu">
+                <strong>Bachelor of Engineering (B.Eng.) in Software Engineering</strong>
+                <span>Concordia University, Gina Cody School of Engineering · Co-op Program · 2021</span>
+              </div>
+
+              <h4 class="mt-4"><i class="bi bi-award"></i> Certifications &amp; Courses</h4>
+              <ul class="pf-list">
+                <li>Prompt Engineering for Developers · DeepLearning.AI</li>
+                <li>Model Context Protocol (MCP) · DeepLearning.AI</li>
+                <li>Open-Source LLMs: Secure &amp; Local AI with RAG · Udemy</li>
+                <li>Retrieval-Augmented Generation (RAG): Basic to Advanced · Udemy</li>
+                <li>Machine Learning A-Z · Udemy</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="pf-panel">
+              <h4><i class="bi bi-tools"></i> Technical Skills</h4>
+              <div class="pf-chips">
+                <span>LLMs</span><span>Conversational AI</span><span>RAG</span><span>MCP Servers</span><span>Agentic Frameworks</span><span>LangChain</span><span>LangGraph</span><span>LlamaIndex</span><span>LlamaParse</span><span>Prompt Engineering</span><span>Microsoft Copilot Studio</span><span>Azure AI</span><span>Microsoft Azure</span><span>NLP</span><span>Python</span><span>Pandas</span><span>NumPy</span><span>Scikit-Learn</span><span>PyTorch</span><span>TensorFlow</span><span>Seaborn</span><span>SQL</span><span>REST APIs</span><span>Java</span><span>Git</span><span>Bash</span><span>Agile</span>
+              </div>
+
+              <h4 class="mt-4"><i class="bi bi-translate"></i> Languages</h4>
+              <ul class="pf-list">
+                <li>English · Native</li>
+                <li>Tamil · Proficient</li>
+                <li>French · Competent</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section><!-- /Education & Skills -->
+
+    <!-- Expertise -->
+    <section id="expertise" class="section">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Areas of Expertise</h2>
+        <p>How Brinda’s background comes together at 13rinda Inc.</p>
+      </div>
+      <div class="container">
+        <div class="row gy-4">
+
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="pf-area">
+              <span class="pf-area__num">01</span>
+              <h4>Engineering &amp; AI</h4>
+              <ul>
+                <li><i class="bi bi-check2"></i> Frontier AI model training and evaluation</li>
+                <li><i class="bi bi-check2"></i> Conversational AI, IVR and chatbots</li>
+                <li><i class="bi bi-check2"></i> LLMs, RAG, MCP and agentic systems</li>
+                <li><i class="bi bi-check2"></i> Software engineering contracting and AI instruction</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="pf-area">
+              <span class="pf-area__num">02</span>
+              <h4>Construction &amp; Renovation</h4>
+              <ul>
+                <li><i class="bi bi-check2"></i> RBQ-licensed general contracting</li>
+                <li><i class="bi bi-check2"></i> Residential renovations that add real value</li>
+                <li><i class="bi bi-check2"></i> An engineer’s approach to problem-solving</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="pf-area">
+              <span class="pf-area__num">03</span>
+              <h4>Real Estate &amp; Governance</h4>
+              <ul>
+                <li><i class="bi bi-check2"></i> Acquiring and developing unique properties</li>
+                <li><i class="bi bi-check2"></i> Building and condominium management</li>
+                <li><i class="bi bi-check2"></i> Bringing transparency to the real estate sector</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section><!-- /Expertise -->
+
+    <!-- Ventures -->
+    <section id="ventures" class="section pf-alt">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Ventures</h2>
+        <p>Companies founded and led by Brinda</p>
+      </div>
+      <div class="container">
+        <div class="row gy-4 justify-content-center">
+
+          <div class="col-lg-10 d-flex flex-column gap-4" data-aos="fade-up" data-aos-delay="100">
+            <a class="pf-venture" href="index.html">
+              <div class="pf-venture__icon"><i class="bi bi-building-gear"></i></div>
+              <div>
+                <h4>13rinda Inc.</h4>
+                <p>A ConTech company with three branches: construction &amp; renovation, engineering &amp; technology consulting, and real estate development &amp; building management.</p>
+              </div>
+            </a>
+            <a class="pf-venture" href="https://www.13lacksheep.com" target="_blank" rel="noopener noreferrer">
+              <div class="pf-venture__icon"><i class="bi bi-house-heart"></i></div>
+              <div>
+                <h4>13lacksheep <i class="bi bi-box-arrow-up-right pf-ext"></i></h4>
+                <p>A branch of 13rinda Inc. focused on acquiring unique real estate properties and offering luxury rentals.</p>
+              </div>
+            </a>
+            <a class="pf-venture" href="https://www.condai.ca" target="_blank" rel="noopener noreferrer">
+              <div class="pf-venture__icon"><i class="bi bi-shield-check"></i></div>
+              <div>
+                <h4>Condai <i class="bi bi-box-arrow-up-right pf-ext"></i></h4>
+                <p>Condominium governance software as a service, using AI to bring transparency and compliance to condo management.</p>
+              </div>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section><!-- /Ventures -->
+
+    <!-- Community Advocate Section -->
+    <section id="advocate" class="section" style="padding: 40px 0;">
+      <div class="container">
+        <div class="pf-advocate" data-aos="fade-up">
+          <img src="advocate.png" alt="Brinda Mailvaganam, Civil Rights Advocate">
+          <div>
+            <span class="pf-eyebrow">Community Advocate</span>
+            <h3>Standing Up for People’s Rights</h3>
+            <p>Brinda Mailvaganam approaches challenges with a solutions mindset. As a Civil Rights Advocate, she provides free guidance to help community members navigate civil and administrative matters, with a focus on immigration, labour rights, and fraud.</p>
+            <p>She helps affected individuals understand processes, prepare documents, and connect with the right resources to address their issues effectively. Her work is designed to empower the community and improve access to accurate, responsible support.</p>
+            <div class="pf-badges" style="margin:12px 0 0;">
+              <span><i class="bi bi-check-circle-fill"></i> Immigration</span>
+              <span><i class="bi bi-check-circle-fill"></i> Labour rights</span>
+              <span><i class="bi bi-check-circle-fill"></i> Fraud</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section><!-- /Community Advocate Section -->
 
     <!-- Team Section -->
     <section id="team" class="team section">
@@ -242,11 +571,11 @@
               <span>Emotional Support Animal</span>
               <p>Caushy the cautious, shy, sweet boy is responsible for upkeeping the team spirit!</p>
             </div>
-          </div>
+          </div-->
 
         </div>
       </div>
-    </section-->
+    </section>
 
     <!-- Testimonials Section >
     <section id="testimonials" class="testimonials section">

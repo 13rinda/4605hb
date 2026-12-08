@@ -4,8 +4,8 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>13rinda Inc : 13uilt Different</title>
-  <meta content="" name="description">
+  <title>Renovation - 13rinda Inc.</title>
+  <meta content="13rinda Inc. renovations: RBQ-licensed general contractor and engineer. Bathroom, basement and interior renovations." name="description">
   <meta content="" name="keywords">
 
   <!-- Favicons -->
@@ -28,48 +28,194 @@
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
 
-  <!-- =======================================================
-  * Template Name: UpConstruction
-  * Template URL: https://bootstrapmade.com/upconstruction-bootstrap-construction-website-template/
-  * Updated: Jun 14 2024 with Bootstrap v5.3.3
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
+  <style>
+    /* Neural Network Overlay (same as About / Community Advocate) */
+    .page-title {
+      position: relative;
+      overflow: hidden;
+    }
+
+    #headerCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* License badge under the intro heading */
+    .rbq-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: color-mix(in srgb, var(--accent-color), transparent 85%);
+      color: var(--heading-color);
+      border-left: 4px solid var(--accent-color);
+      padding: 6px 14px;
+      font-family: var(--nav-font);
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .rbq-badge i {
+      color: var(--accent-color);
+    }
+
+    /* Alternate section background */
+    .section.light-background {
+      background-color: color-mix(in srgb, var(--default-color), transparent 96%);
+    }
+
+    /* Photo cards */
+    .reno-card {
+      background: var(--surface-color, #fff);
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.08);
+      height: 100%;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .reno-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 30px rgba(0, 0, 0, 0.14);
+    }
+
+    .reno-card .reno-img {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      background: #f2f2f2;
+    }
+
+    .reno-card .reno-img img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .reno-card.wide .reno-img img {
+      height: 340px;
+    }
+
+    .reno-card:hover .reno-img img {
+      transform: scale(1.04);
+    }
+
+    .reno-card .reno-img .zoom {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-color);
+      color: var(--contrast-color);
+      font-size: 20px;
+    }
+
+    .reno-labels {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .reno-labels span {
+      background: rgba(0, 0, 0, 0.65);
+      color: #fff;
+      font-family: var(--nav-font);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+    }
+
+    .reno-labels span.after {
+      background: var(--accent-color);
+    }
+
+    .reno-card .reno-body {
+      padding: 20px 24px 24px;
+      border-top: 3px solid var(--accent-color);
+    }
+
+    .reno-card .reno-body h4 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .reno-card .reno-body p {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    /* Instagram band */
+    .ig-band {
+      display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+      padding: 32px 36px; color: #fff;
+      background: linear-gradient(120deg, #833ab4, #e1306c 55%, #f77737);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .ig-band:hover { color: #fff; transform: translateY(-3px); box-shadow: 0 10px 30px rgba(225, 48, 108, 0.3); }
+    .ig-band__icon { font-size: 52px; line-height: 1; }
+    .ig-band__text { flex: 1; min-width: 220px; }
+    .ig-band__text h3 { color: #fff; font-size: 1.5rem; font-weight: 700; margin: 0 0 4px; }
+    .ig-band__text p { margin: 0; opacity: 0.92; }
+    .ig-band__btn { background: #fff; color: #e1306c; font-family: var(--nav-font); font-weight: 600; padding: 12px 24px; white-space: nowrap; }
+
+    /* Why us list */
+    .why-list {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 0;
+    }
+
+    .why-list li {
+      display: flex;
+      gap: 10px;
+      padding: 6px 0;
+    }
+
+    .why-list li i {
+      color: var(--accent-color);
+      font-size: 20px;
+      line-height: 1.2;
+    }
+  </style>
 </head>
 
-<body class="index-page">
+<body class="renovation-page">
 
+  <!-- Header / Nav Bar -->
   <header id="header" class="header d-flex align-items-center fixed-top">
     <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
 
       <a href="index.html" class="logo d-flex align-items-center">
-        <!-- Uncomment the line below if you also wish to use an image logo -->
-        <!-- <img src="assets/img/logo.png" alt=""> -->
-        <h1 class="sitename">RBQ # 5862-8967</h1> <span>.</span>
+        <div class="logo-text">
+          <div class="d-flex align-items-center"><h1 class="sitename">13rinda Inc</h1> <span>.</span></div>
+          <small class="logo-rbq">RBQ # 5862-8967</small>
+        </div>
       </a>
 
       <nav id="navmenu" class="navmenu">
         <ul>
-          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
+          <li><a href="renovation.html" class="active">Renovation</a></li>
           <li><a href="services.html">Services</a></li>
-          <li><a href="projects.html">Projects</a></li>
-          <li><a href="https://www.13lacksheep.com" target="_blank">House Rentals</a></li>
-          <li class="dropdown"><a href="#"><span>Building Management</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-            <ul>
-              <li><a href="#">13lacksheep Management</a></li>
-              <li class="dropdown"><a href="#"><span>Condominium Management</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-                <ul>
-                  <li><a href="#">Proof of Concept</a></li>
-                  <li><a href="#">199 Kent Street</a></li>
-                  <li><a href="#">4605 Henri-Bourassa</a></li>
-                </ul>
-              </li>
-              <li><a href="#">Service for Syndicate</a></li>
-              <li><a href="#">Property Management</a></li>s∂∂
-            </ul>
-          </li>
           <li><a href="contact.html">Contact</a></li>
+          <li><a href="client-portal.html">Client Portal</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
@@ -79,479 +225,187 @@
 
   <main class="main">
 
-    <!-- Hero Section -->
-    <section id="hero" class="hero section">
-
-      <div class="info d-flex align-items-center">
-        <div class="container">
-          <div class="row justify-content-center" data-aos="fade-up" data-aos-delay="100">
-<div class="col-lg-6 text-center">
-  <img src="logo-13uiltdifferent/ENGINEERING-RING-LOGO-DSIGN-Done-V.png" 
-       alt="13uilt Different Logo" 
-       style="max-width: 300px; width: 100%; height: auto; margin: 20px 0 5px 0;">
-        <h4> by <h4>
-  <h3 style="display: inline-block; border-bottom: 4px solid #FFD700; padding-bottom: 5px;">
-  
-  13rinda Inc.
-  </h3>
-  <p>To meet your HIGH renovation standards, and LOW budgets!</p>
-  <a href="#get-started" class="btn-get-started">Get Started</a>
-</div>
-
-</div>
-        </div>
+    <!-- Page Title with AI Overlay -->
+    <div class="page-title" style="background-image: url(bg.png);">
+      <canvas id="headerCanvas"></canvas>
+      <div class="container position-relative" style="z-index:10;">
+        <h1>Renovation</h1>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li class="current">Renovation</li>
+          </ol>
+        </nav>
       </div>
+    </div>
 
-      <div id="hero-carousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
-
-        <div class="carousel-item">
-          <img src="assets/img/hero-carousel/hero-carousel-1.jpg" alt="">
-        </div>
-
-        <div class="carousel-item active">
-          <img src="assets/img/hero-carousel/hero-carousel-2.jpg" alt="">
-        </div>
-
-        <div class="carousel-item">
-          <img src="assets/img/hero-carousel/hero-carousel-3.jpg" alt="">
-        </div>
-
-        <div class="carousel-item">
-          <img src="assets/img/hero-carousel/hero-carousel-4.jpg" alt="">
-        </div>
-
-        <div class="carousel-item">
-          <img src="assets/img/hero-carousel/hero-carousel-5.jpg" alt="">
-        </div>
-
-        <a class="carousel-control-prev" href="#hero-carousel" role="button" data-bs-slide="prev">
-          <span class="carousel-control-prev-icon bi bi-chevron-left" aria-hidden="true"></span>
-        </a>
-
-        <a class="carousel-control-next" href="#hero-carousel" role="button" data-bs-slide="next">
-          <span class="carousel-control-next-icon bi bi-chevron-right" aria-hidden="true"></span>
-        </a>
-
-      </div>
-
-    </section><!-- /Hero Section -->
-
-    <!-- Get Started Section -->
+    <!-- Intro Section -->
     <section id="get-started" class="get-started section">
-
       <div class="container">
+        <div class="row justify-content-center gy-4">
 
-        <div class="row justify-content-between gy-4">
-
-          <div class="col-lg-6 d-flex align-items-center" data-aos="zoom-out" data-aos-delay="100">
+          <div class="col-lg-10 mx-auto" data-aos="fade-up" data-aos-delay="100">
             <div class="content">
+              <div class="rbq-badge"><i class="bi bi-patch-check-fill"></i> RBQ-Licensed General Contractor · RBQ # 5862-8967</div>
               <h3>I’m an Engineer and a General Contractor — which means no problem gets left unsolved.</h3>
-            <p> Solving complex challenges is the foundation of everything we do. With deep technical expertise and hands-on execution, we handle everything from structural renovations to complete home transformations. Whether building from the ground up or breathing new life into existing spaces, our solutions are designed to be smart, durable, and efficient. <strong>13rinda Inc.</strong> not only completes your renovation project—we are also the founder of a popular luxury <a href="http://www.13lacksheep.com" target="_blank">rental company</a>. We don’t just renovate for clients; our biggest client is our own rental business. Every home we offer for rent is renovated to the highest standards to ensure maximum rental income. When we renovate, our goal is to add real value to your home—whether it’s for rent or for sale. Our work is guaranteed, backed not only by permits and insurance, but by our personal commitment to customer satisfaction. That’s the core of our business. </p>
-              
+              <p>Solving complex challenges is the foundation of everything we do. With deep technical expertise and hands-on execution, we handle everything from structural renovations to complete home transformations. Whether building from the ground up or breathing new life into existing spaces, our solutions are designed to be smart, durable, and efficient.</p>
+              <p><strong>13rinda Inc.</strong> not only completes your renovation project — we are also the founder of a popular luxury <a href="https://www.13lacksheep.com" target="_blank" rel="noopener noreferrer">rental company</a>. We don’t just renovate for clients; our biggest client is our own rental business. Every home we offer for rent is renovated to the highest standards to ensure maximum rental income. When we renovate, our goal is to add real value to your home — whether it’s for rent or for sale.</p>
+              <ul class="why-list">
+                <li><i class="bi bi-check-circle-fill"></i> <span>To meet your HIGH renovation standards, and LOW budgets!</span></li>
+                <li><i class="bi bi-check-circle-fill"></i> <span>Backed by permits and insurance</span></li>
+                <li><i class="bi bi-check-circle-fill"></i> <span>Our personal commitment to customer satisfaction</span></li>
+              </ul>
             </div>
           </div>
 
-          <div class="col-lg-5" data-aos="zoom-out" data-aos-delay="200">
-            <form action="forms/quote.php" method="post" class="php-email-form">
-              <h3>Get a quote</h3>
-              <p>Vel nobis odio laboriosam et hic voluptatem. Inventore vitae totam. Rerum repellendus enim linead sero park flows.</p>
-              <div class="row gy-3">
-
-                <div class="col-md-12">
-                  <input type="text" name="name" class="form-control" placeholder="Name" required="">
-                </div>
-
-                <div class="col-md-12 ">
-                  <input type="email" class="form-control" name="email" placeholder="Email" required="">
-                </div>
-
-                <div class="col-md-12">
-                  <input type="text" class="form-control" name="phone" placeholder="Phone" required="">
-                </div>
-
-                <div class="col-md-12">
-                  <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
-                </div>
-
-                <div class="col-md-12 text-center">
-                  <div class="loading">Loading</div>
-                  <div class="error-message"></div>
-                  <div class="sent-message">Your quote request has been sent successfully. Thank you!</div>
-
-                  <button type="submit">Get a quote</button>
-                </div>
-
-              </div>
-            </form>
-          </div><!-- End Quote Form -->
 
         </div>
-
       </div>
+    </section><!-- /Intro Section -->
 
-    </section><!-- /Get Started Section -->
+    <!-- Before & After Section -->
+    <section id="before-after" class="section light-background">
 
-
-    <!-- Projects Section -->
-    <section id="projects" class="projects section">
-
-      <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>Projects</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
-      </div><!-- End Section Title -->
+        <h2>Before &amp; After</h2>
+        <p>Recent bathroom renovations completed by 13rinda Inc.</p>
+      </div>
 
       <div class="container">
+        <div class="row gy-4">
 
-        <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
-
-          <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="100">
-            <li data-filter="*" class="filter-active">All</li>
-            <li data-filter=".filter-remodeling">Remodeling</li>
-            <li data-filter=".filter-construction">Construction</li>
-            <li data-filter=".filter-repairs">Repairs</li>
-            <li data-filter=".filter-design">Design</li>
-          </ul><!-- End Portfolio Filters -->
-
-          <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-remodeling">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/projects/remodeling-1.jpg" class="img-fluid" alt="">
-                <div class="portfolio-info">
-                  <h4>App 1</h4>
-                  <p>Lorem ipsum, dolor sit amet consectetur</p>
-                  <a href="assets/img/projects/remodeling-1.jpg" title="App 1" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="project-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="reno-card">
+              <a href="assets/img/hero-carousel/hero-carousel-1.jpg" class="reno-img glightbox" data-gallery="renovation-gallery" title="Bathroom Renovation">
+                <img src="assets/img/hero-carousel/hero-carousel-1.jpg" alt="Bathroom before and after renovation" loading="lazy">
+                <div class="reno-labels"><span>Before</span><span class="after">After</span></div>
+                <span class="zoom"><i class="bi bi-zoom-in"></i></span>
+              </a>
+              <div class="reno-body">
+                <h4>Bathroom Renovation</h4>
+                <p>A dated bathroom taken down to the studs and rebuilt with marble-look tile and a modern vanity.</p>
               </div>
-            </div><!-- End Portfolio Item -->
+            </div>
+          </div>
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-construction">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/projects/construction-1.jpg" class="img-fluid" alt="">
-                <div class="portfolio-info">
-                  <h4>Product 1</h4>
-                  <p>Lorem ipsum, dolor sit amet consectetur</p>
-                  <a href="assets/img/projects/construction-1.jpg" title="Product 1" data-gallery="portfolio-gallery-product" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="project-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="reno-card">
+              <a href="assets/img/hero-carousel/hero-carousel-2.jpg" class="reno-img glightbox" data-gallery="renovation-gallery" title="Bathroom &amp; Laundry Renovation">
+                <img src="assets/img/hero-carousel/hero-carousel-2.jpg" alt="Bathroom and laundry room before and after renovation" loading="lazy">
+                <div class="reno-labels"><span>Before</span><span class="after">After</span></div>
+                <span class="zoom"><i class="bi bi-zoom-in"></i></span>
+              </a>
+              <div class="reno-body">
+                <h4>Bathroom &amp; Laundry Renovation</h4>
+                <p>An old bathroom and laundry space turned into a bright, modern bathroom.</p>
               </div>
-            </div><!-- End Portfolio Item -->
+            </div>
+          </div>
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-repairs">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/projects/repairs-1.jpg" class="img-fluid" alt="">
-                <div class="portfolio-info">
-                  <h4>Branding 1</h4>
-                  <p>Lorem ipsum, dolor sit amet consectetur</p>
-                  <a href="assets/img/projects/repairs-1.jpg" title="Branding 1" data-gallery="portfolio-gallery-branding" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="project-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+            <div class="reno-card">
+              <a href="assets/img/hero-carousel/hero-carousel-3.jpg" class="reno-img glightbox" data-gallery="renovation-gallery" title="Bathroom Renovation">
+                <img src="assets/img/hero-carousel/hero-carousel-3.jpg" alt="Bathroom before and after renovation" loading="lazy">
+                <div class="reno-labels"><span>Before</span><span class="after">After</span></div>
+                <span class="zoom"><i class="bi bi-zoom-in"></i></span>
+              </a>
+              <div class="reno-body">
+                <h4>Bathroom Renovation</h4>
+                <p>New wall and floor tile, vanity, fixtures and lighting.</p>
               </div>
-            </div><!-- End Portfolio Item -->
+            </div>
+          </div>
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-design">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/projects/design-1.jpg" class="img-fluid" alt="">
-                <div class="portfolio-info">
-                  <h4>Books 1</h4>
-                  <p>Lorem ipsum, dolor sit amet consectetur</p>
-                  <a href="assets/img/projects/design-1.jpg" title="Branding 1" data-gallery="portfolio-gallery-book" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="project-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>
+        </div>
+      </div>
+
+    </section><!-- /Before & After Section -->
+
+    <!-- Work in Progress Section -->
+    <section id="in-progress" class="section">
+
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Work in Progress</h2>
+        <p>Done right behind the walls, not just on the surface</p>
+      </div>
+
+      <div class="container">
+        <div class="row gy-4">
+
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="reno-card wide">
+              <a href="assets/img/hero-carousel/hero-carousel-4.jpg" class="reno-img glightbox" data-gallery="renovation-gallery" title="Basement Bathroom – In Progress">
+                <img src="assets/img/hero-carousel/hero-carousel-4.jpg" alt="Basement bathroom renovation in progress" loading="lazy">
+                <span class="zoom"><i class="bi bi-zoom-in"></i></span>
+              </a>
+              <div class="reno-body">
+                <h4>Basement Bathroom</h4>
+                <p>A new basement bathroom in progress, with the shower and plumbing being prepared before finishing.</p>
               </div>
-            </div><!-- End Portfolio Item -->
+            </div>
+          </div>
 
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-remodeling">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/projects/remodeling-2.jpg" class="img-fluid" alt="">
-                <div class="portfolio-info">
-                  <h4>App 2</h4>
-                  <p>Lorem ipsum, dolor sit amet consectetur</p>
-                  <a href="assets/img/projects/remodeling-2.jpg" title="App 2" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="project-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="reno-card wide">
+              <a href="assets/img/hero-carousel/hero-carousel-5.jpg" class="reno-img glightbox" data-gallery="renovation-gallery" title="Interior Framing">
+                <img src="assets/img/hero-carousel/hero-carousel-5.jpg" alt="New interior wall framing" loading="lazy">
+                <span class="zoom"><i class="bi bi-zoom-in"></i></span>
+              </a>
+              <div class="reno-body">
+                <h4>Interior Framing</h4>
+                <p>New interior wall framing, with dust protection for the rest of the home.</p>
               </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-construction">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/projects/construction-2.jpg" class="img-fluid" alt="">
-                <div class="portfolio-info">
-                  <h4>Product 2</h4>
-                  <p>Lorem ipsum, dolor sit amet consectetur</p>
-                  <a href="assets/img/projects/construction-2.jpg" title="Product 2" data-gallery="portfolio-gallery-product" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="project-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-repairs">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/projects/repairs-2.jpg" class="img-fluid" alt="">
-                <div class="portfolio-info">
-                  <h4>Branding 2</h4>
-                  <p>Lorem ipsum, dolor sit amet consectetur</p>
-                  <a href="assets/img/projects/repairs-2.jpg" title="Branding 2" data-gallery="portfolio-gallery-branding" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="project-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-design">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/projects/design-2.jpg" class="img-fluid" alt="">
-                <div class="portfolio-info">
-                  <h4>Books 2</h4>
-                  <p>Lorem ipsum, dolor sit amet consectetur</p>
-                  <a href="assets/img/projects/design-2.jpg" title="Branding 2" data-gallery="portfolio-gallery-book" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="project-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-remodeling">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/projects/remodeling-3.jpg" class="img-fluid" alt="">
-                <div class="portfolio-info">
-                  <h4>App 3</h4>
-                  <p>Lorem ipsum, dolor sit amet consectetur</p>
-                  <a href="assets/img/projects/remodeling-3.jpg" title="App 3" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="project-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-construction">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/projects/construction-3.jpg" class="img-fluid" alt="">
-                <div class="portfolio-info">
-                  <h4>Product 3</h4>
-                  <p>Lorem ipsum, dolor sit amet consectetur</p>
-                  <a href="assets/img/projects/construction-3.jpg" title="Product 3" data-gallery="portfolio-gallery-product" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="project-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-repairs">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/projects/repairs-3.jpg" class="img-fluid" alt="">
-                <div class="portfolio-info">
-                  <h4>Branding 3</h4>
-                  <p>Lorem ipsum, dolor sit amet consectetur</p>
-                  <a href="assets/img/projects/repairs-3.jpg" title="Branding 2" data-gallery="portfolio-gallery-branding" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="project-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-design">
-              <div class="portfolio-content h-100">
-                <img src="assets/img/projects/design-3.jpg" class="img-fluid" alt="">
-                <div class="portfolio-info">
-                  <h4>Books 3</h4>
-                  <p>Lorem ipsum, dolor sit amet consectetur</p>
-                  <a href="assets/img/projects/design-3.jpg" title="Branding 3" data-gallery="portfolio-gallery-book" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                  <a href="project-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
-                </div>
-              </div>
-            </div><!-- End Portfolio Item -->
-
-          </div><!-- End Portfolio Container -->
+            </div>
+          </div>
 
         </div>
 
-      </div>
-
-    </section><!-- /Projects Section -->
-
-      <div class="container">
-
-        <div class="row gy-5">
-
-          <div class="col-xl-4 col-md-6">
-            <div class="post-item position-relative h-100" data-aos="fade-up" data-aos-delay="100">
-
-              <div class="post-img position-relative overflow-hidden">
-                <img src="assets/img/blog/blog-1.jpg" class="img-fluid" alt="">
-                <span class="post-date">December 12</span>
-              </div>
-
-              <div class="post-content d-flex flex-column">
-
-                <h3 class="post-title">Eum ad dolor et. Autem aut fugiat debitis</h3>
-
-                <div class="meta d-flex align-items-center">
-                  <div class="d-flex align-items-center">
-                    <i class="bi bi-person"></i> <span class="ps-2">Julia Parker</span>
-                  </div>
-                  <span class="px-3 text-black-50">/</span>
-                  <div class="d-flex align-items-center">
-                    <i class="bi bi-folder2"></i> <span class="ps-2">Politics</span>
-                  </div>
-                </div>
-
-                <hr>
-
-                <a href="blog-details.html" class="readmore stretched-link"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-
-              </div>
-
-            </div>
-          </div><!-- End post item -->
-
-          <div class="col-xl-4 col-md-6">
-            <div class="post-item position-relative h-100" data-aos="fade-up" data-aos-delay="200">
-
-              <div class="post-img position-relative overflow-hidden">
-                <img src="assets/img/blog/blog-2.jpg" class="img-fluid" alt="">
-                <span class="post-date">July 17</span>
-              </div>
-
-              <div class="post-content d-flex flex-column">
-
-                <h3 class="post-title">Et repellendus molestiae qui est sed omnis</h3>
-
-                <div class="meta d-flex align-items-center">
-                  <div class="d-flex align-items-center">
-                    <i class="bi bi-person"></i> <span class="ps-2">Mario Douglas</span>
-                  </div>
-                  <span class="px-3 text-black-50">/</span>
-                  <div class="d-flex align-items-center">
-                    <i class="bi bi-folder2"></i> <span class="ps-2">Sports</span>
-                  </div>
-                </div>
-
-                <hr>
-
-                <a href="blog-details.html" class="readmore stretched-link"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-
-              </div>
-
-            </div>
-          </div><!-- End post item -->
-
-          <div class="col-xl-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="post-item position-relative h-100">
-
-              <div class="post-img position-relative overflow-hidden">
-                <img src="assets/img/blog/blog-3.jpg" class="img-fluid" alt="">
-                <span class="post-date">September 05</span>
-              </div>
-
-              <div class="post-content d-flex flex-column">
-
-                <h3 class="post-title">Quia assumenda est et veritati tirana ploder</h3>
-
-                <div class="meta d-flex align-items-center">
-                  <div class="d-flex align-items-center">
-                    <i class="bi bi-person"></i> <span class="ps-2">Lisa Hunter</span>
-                  </div>
-                  <span class="px-3 text-black-50">/</span>
-                  <div class="d-flex align-items-center">
-                    <i class="bi bi-folder2"></i> <span class="ps-2">Economics</span>
-                  </div>
-                </div>
-
-                <hr>
-
-                <a href="blog-details.html" class="readmore stretched-link"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
-
-              </div>
-
-            </div>
-          </div><!-- End post item -->
-
+        <div class="text-center mt-5" data-aos="fade-up">
+          <a href="contact.html" class="btn-get-started" style="display:inline-block; background:var(--accent-color); color:var(--contrast-color); font-family:var(--nav-font); font-weight:500; padding:12px 36px; text-decoration:none;">Get a quote</a>
         </div>
-
       </div>
 
-    </section><!-- /Recent Blog Posts Section -->
+    </section><!-- /Work in Progress Section -->
+
+    <!-- Instagram Section -->
+    <section id="instagram" class="section" style="padding: 0 0 60px;">
+      <div class="container" data-aos="fade-up">
+        <a class="ig-band" href="https://www.instagram.com/13rindainc/" target="_blank" rel="noopener noreferrer">
+          <i class="bi bi-instagram ig-band__icon"></i>
+          <div class="ig-band__text">
+            <h3>See more of our renovations on Instagram</h3>
+            <p>We post our latest projects, before &amp; afters and work in progress at <strong>@13rindainc</strong>.</p>
+          </div>
+          <span class="ig-band__btn">Follow @13rindainc <i class="bi bi-arrow-right"></i></span>
+        </a>
+      </div>
+    </section><!-- /Instagram Section -->
 
   </main>
 
+  <!-- Footer -->
   <footer id="footer" class="footer">
-
     <div class="container footer-top">
       <div class="row gy-4">
         <div class="col-lg-4 col-md-6 footer-about">
           <a href="index.html" class="logo d-flex align-items-center">
-            <span class="sitename">UpConstruction</span>
+            <span class="sitename">13rinda Inc.</span>
           </a>
           <div class="footer-contact pt-3">
-            <p>A108 Adam Street</p>
-            <p>New York, NY 535022</p>
-            <p class="mt-3"><strong>Phone:</strong> <span>+1 5589 55488 55</span></p>
-            <p><strong>Email:</strong> <span>info@example.com</span></p>
+            <p><strong>Email:</strong> <span>info@13rindainc.com</span></p>
           </div>
           <div class="social-links d-flex mt-4">
             <a href=""><i class="bi bi-twitter-x"></i></a>
             <a href=""><i class="bi bi-facebook"></i></a>
-            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href="https://www.instagram.com/13rindainc/" target="_blank" rel="noopener noreferrer"><i class="bi bi-instagram"></i></a>
             <a href=""><i class="bi bi-linkedin"></i></a>
           </div>
         </div>
-
-        <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Useful Links</h4>
-          <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#">About us</a></li>
-            <li><a href="#">Services</a></li>
-            <li><a href="#">Terms of service</a></li>
-            <li><a href="#">Privacy policy</a></li>
-          </ul>
-        </div>
-
-        <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Our Services</h4>
-          <ul>
-            <li><a href="#">Web Design</a></li>
-            <li><a href="#">Web Development</a></li>
-            <li><a href="#">Product Management</a></li>
-            <li><a href="#">Marketing</a></li>
-            <li><a href="#">Graphic Design</a></li>
-          </ul>
-        </div>
-
-        <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Hic solutasetp</h4>
-          <ul>
-            <li><a href="#">Molestiae accusamus iure</a></li>
-            <li><a href="#">Excepturi dignissimos</a></li>
-            <li><a href="#">Suscipit distinctio</a></li>
-            <li><a href="#">Dilecta</a></li>
-            <li><a href="#">Sit quas consectetur</a></li>
-          </ul>
-        </div>
-
-        <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Nobis illum</h4>
-          <ul>
-            <li><a href="#">Ipsam</a></li>
-            <li><a href="#">Laudantium dolorum</a></li>
-            <li><a href="#">Dinera</a></li>
-            <li><a href="#">Trodelas</a></li>
-            <li><a href="#">Flexo</a></li>
-          </ul>
-        </div>
-
       </div>
     </div>
-
     <div class="container copyright text-center mt-4">
-      <p>© <span>Copyright</span> <strong class="px-1 sitename">UpConstruction</strong> <span>All Rights Reserved</span></p>
-      <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you've purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
-        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
-      </div>
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">13rinda Inc.</strong> <span>All Rights Reserved</span></p>
     </div>
-
   </footer>
 
   <!-- Scroll Top -->
@@ -569,9 +423,99 @@
   <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
   <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
   <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+
+  <!-- Neural Network Overlay Script (Blue AI version) -->
+  <script>
+    const canvas = document.getElementById('headerCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const cfg = {
+      nodeCount: 64,
+      nodeRadius: { min: 3, max: 5 },
+      linkDistance: 220,
+      speed: 0.2,
+      linkAlpha: 0.22,
+      nodeColor: '#7af0ff',
+      glowColor: '#6b6cff'
+    };
+
+    const nodes = [];
+    for (let i = 0; i < cfg.nodeCount; i++) {
+      nodes.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * cfg.speed,
+        vy: (Math.random() - 0.5) * cfg.speed,
+        radius: cfg.nodeRadius.min + Math.random() * (cfg.nodeRadius.max - cfg.nodeRadius.min)
+      });
+    }
+
+    const mouse = { x: -9999, y: -9999 };
+    canvas.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+    });
+    canvas.addEventListener('mouseleave', () => {
+      mouse.x = -9999;
+      mouse.y = -9999;
+    });
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Draw links
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const dx = nodes[i].x - nodes[j].x;
+          const dy = nodes[i].y - nodes[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < cfg.linkDistance) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(122, 240, 255, ${cfg.linkAlpha * (1 - dist / cfg.linkDistance)})`;
+            ctx.moveTo(nodes[i].x, nodes[i].y);
+            ctx.lineTo(nodes[j].x, nodes[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Draw nodes
+      nodes.forEach(n => {
+        const distToMouse = Math.sqrt((n.x - mouse.x) ** 2 + (n.y - mouse.y) ** 2);
+        let glow = 0;
+        if (distToMouse < 100) glow = (1 - distToMouse / 100) * 0.5;
+
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+        ctx.fillStyle = cfg.nodeColor;
+        ctx.shadowBlur = 10 * glow;
+        ctx.shadowColor = cfg.glowColor;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        n.x += n.vx;
+        n.y += n.vy;
+
+        if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
+        if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
+      });
+
+      requestAnimationFrame(draw);
+    }
+    draw();
+  </script>
 
 </body>
 

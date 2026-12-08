@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AI Network Overlay — Full Page Demo</title>
-  <meta name="description" content="Interactive hero with AI neural-network overlay" />
+  <title>13rinda Inc. — Construction Technology (ConTech)</title>
+  <meta name="description" content="13rinda Inc. is a ConTech company with three branches: RBQ-licensed construction & renovation, engineering & technology consulting, and real estate development & building management." />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
 
@@ -27,6 +27,12 @@
       height: var(--header-height);
       z-index:1000;
       border-bottom: 1px solid rgba(255,255,255,0.05);
+      transition: background .3s;
+    }
+    /* solid header once the page scrolls past the hero top */
+    .header.scrolled{
+      background: rgba(11,16,32,0.92);
+      backdrop-filter: blur(8px);
     }
     .header .container-fluid{
       display:flex;
@@ -41,6 +47,10 @@
       margin:0;
       font-weight:800;
     }
+    .header .logo{text-decoration:none;color:white}
+    .header .logo .logo-text > div{display:flex;align-items:baseline}
+    .header .logo .logo-text > div span{color:var(--accent);font-weight:800}
+    .header .logo .logo-rbq{display:block;margin-top:3px;font-size:12px;font-weight:600;letter-spacing:.5px;color:var(--muted)}
     nav.navmenu ul{
       list-style:none;
       display:flex;
@@ -114,7 +124,7 @@
     .hero{
       position: relative;
       width: 100%;
-      height: 100vh;
+      min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -167,7 +177,69 @@
     .card h4{margin:0 0 6px 0}
     .stat{font-size:14px;color:var(--muted)}
 
-    .controls{position:fixed;left:18px;bottom:18px;z-index:60;background:rgba(3,6,12,0.6);padding:10px;border-radius:10px;color:var(--muted);backdrop-filter:blur(4px);font-size:13px}
+    /* Eyebrow + branch pills in hero */
+    .eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+    .site-title .hl{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .branch-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+    .branch-pills a{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:white;text-decoration:none;padding:7px 12px;border-radius:999px;background:var(--glass);border:1px solid rgba(255,255,255,0.08);transition:border-color .2s,color .2s}
+    .branch-pills a:hover{border-color:var(--accent);color:var(--accent)}
+    a.btn{text-decoration:none;display:inline-block}
+
+    /* PAGE SECTIONS BELOW HERO */
+    html{scroll-behavior:smooth}
+    .section,.branch{scroll-margin-top:calc(var(--header-height) + 16px)}
+    .section{padding:90px 24px;position:relative}
+    .section--alt{background:#08101f}
+    .wrap{max-width:1200px;margin:0 auto}
+    .section-head{text-align:center;max-width:760px;margin:0 auto 48px}
+    .section-head h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;margin:0 0 12px}
+    .section-head p{color:var(--muted);margin:0;font-size:1.05rem;line-height:1.6}
+
+    .branches{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .branch{display:flex;flex-direction:column;background:var(--glass);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:28px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s}
+    .branch:hover{transform:translateY(-4px);border-color:rgba(0,211,255,0.35)}
+    .branch::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+    .branch__icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#021226;background:linear-gradient(135deg,var(--accent),var(--accent-2));margin-bottom:18px}
+    .branch__num{position:absolute;top:22px;right:24px;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:1px}
+    .branch h3{font-size:1.3rem;font-weight:800;margin:0 0 6px}
+    .branch .tag{font-size:13px;font-weight:600;color:var(--accent);margin-bottom:14px}
+    .branch p{color:var(--muted);line-height:1.6;margin:0 0 16px;font-size:.97rem}
+    .branch ul{list-style:none;padding:0;margin:0 0 22px;flex:1}
+    .branch li{display:flex;gap:10px;padding:6px 0;font-size:.95rem;line-height:1.45}
+    .branch li i{color:var(--accent);flex-shrink:0;margin-top:1px}
+    .branch__link{color:white;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+    .branch__link:hover{color:var(--accent)}
+    .ventures{display:grid;gap:10px}
+    .venture{display:block;text-decoration:none;color:white;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);transition:border-color .2s}
+    .venture:hover{border-color:var(--accent)}
+    .venture strong{display:block;font-size:.98rem}
+    .venture strong i{font-size:12px;color:var(--accent);margin-left:4px}
+    .venture span{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
+
+    .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:flow}
+    .flow__item{padding:24px;border-left:2px solid rgba(0,211,255,0.35)}
+    .flow__item h4{margin:0 0 8px;font-size:1.05rem;font-weight:800}
+    .flow__item h4 i{color:var(--accent);margin-right:8px}
+    .flow__item p{margin:0;color:var(--muted);line-height:1.6;font-size:.95rem}
+
+    .cta-band{text-align:center;padding:56px 24px;border-radius:18px;background:linear-gradient(135deg,rgba(0,211,255,0.12),rgba(111,108,255,0.14));border:1px solid rgba(255,255,255,0.06);margin-top:64px}
+    .cta-band h3{font-size:clamp(22px,2.6vw,28px);font-weight:800;margin:0 0 10px}
+    .cta-band p{color:var(--muted);margin:0 0 22px}
+    .cta-band .cta-row{justify-content:center;flex-wrap:wrap}
+
+    .site-footer{border-top:1px solid rgba(255,255,255,0.06);padding:40px 24px;color:var(--muted);font-size:14px}
+    .site-footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+    .site-footer strong{color:white}
+    .site-footer a{color:var(--muted);text-decoration:none}
+    .site-footer a:hover{color:var(--accent)}
+
+    @media (max-width: 925px){
+      .branches,.flow{grid-template-columns:1fr}
+      .section{padding:64px 16px}
+      .cta-row{flex-wrap:wrap}
+    }
+
+    .controls{position:absolute;left:18px;bottom:18px;z-index:60;background:rgba(3,6,12,0.6);padding:10px;border-radius:10px;color:var(--muted);backdrop-filter:blur(4px);font-size:13px}
     .controls input[type=range]{width:120px}
 
     /* --- MOBILE MENU FIX --- */
@@ -293,8 +365,10 @@ nav.navmenu ul li ul li ul li.active-dropdown > ul {
   <header id="header" class="header d-flex align-items-center fixed-top">
     <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
       <a href="index.html" class="logo d-flex align-items-center">
-        <h1 class="sitename">RBQ # 5862-8967</h1>
-        <span>.</span>
+        <div class="logo-text">
+          <div><h1 class="sitename">13rinda Inc</h1><span>.</span></div>
+          <small class="logo-rbq">RBQ # 5862-8967</small>
+        </div>
       </a>
 
       <nav id="navmenu" class="navmenu">
@@ -303,22 +377,8 @@ nav.navmenu ul li ul li ul li.active-dropdown > ul {
           <li><a href="about.html">About</a></li>
           <li><a href="renovation.html">Renovation</a></li>
           <li><a href="services.html">Services</a></li>
-          <li><a href="advocate.html">Community Advocate</a></li>
-          <li class="dropdown"><a href="#"><span>Building Management</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-            <ul>
-              <li><a href="#">13lacksheep Management</a></li>
-              <li class="dropdown"><a href="#"><span>Condominium Management</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-                <ul>
-                  <li><a href="#">Proof of Concept</a></li>
-                  <li><a href="#">199 Kent Street</a></li>
-                  <li><a href="#">4605 Henri-Bourassa</a></li>
-                </ul>
-              </li>
-              <li><a href="#">Service for Syndicate</a></li>
-              <li><a href="#">Property Management</a></li>
-            </ul>
-          </li>
           <li><a href="contact.html">Contact</a></li>
+          <li><a href="client-portal.html">Client Portal</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
 
@@ -333,18 +393,21 @@ nav.navmenu ul li ul li ul li.active-dropdown > ul {
 
     <section class="hero__content">
       <div>
-        <h2 id="hero-title">We believe that construction and real estate decisions should be driven by data—and elevated by AI.</h2>
+        <span class="eyebrow">Construction Technology · ConTech</span>
+        <h2 id="hero-title" class="site-title">13rinda Inc. builds with its hands — <span class="hl">and engineers with code.</span></h2>
         <p class="lead">
-We offer full-service construction and remodeling — supported by AI tools that make every step smarter, faster, and less prone to human error.
-
-From AI-generated renovation mockups to AI-Realty insights for buyers and sellers, our approach bridges traditional construction with next-generation technology.
-
-</br></br>
-Drawing on deep real estate expertise, we design every project to maximize your return on investment, backed by research and data, so you can make confident, informed decisions. We exceed the standard construction approach to deliver smarter, value-driven results.
-   </p>
+          We are a ConTech company that brings hands-on, RBQ-licensed construction together with software engineering and AI. One company, three branches: we renovate and build, we consult on engineering and technology, and we develop and manage real estate.
+          <br><br>
+          We believe construction and real estate decisions should be driven by data — and elevated by AI.
+        </p>
+        <div class="branch-pills" aria-label="Our branches">
+          <a href="#construction"><i class="bi bi-hammer"></i> Construction &amp; Renovation</a>
+          <a href="#engineering"><i class="bi bi-cpu"></i> Engineering &amp; Tech Consulting</a>
+          <a href="#development"><i class="bi bi-buildings"></i> Development &amp; Management</a>
+        </div>
         <div class="cta-row">
-          <button class="btn" id="demoBtn">See Demo</button>
-          <button class="btn btn--ghost" id="learnBtn">Learn more</button>
+          <a class="btn" href="#branches">Explore our branches</a>
+          <a class="btn btn--ghost" href="contact.html">Get in touch</a>
         </div>
       </div>
 
@@ -370,6 +433,115 @@ Drawing on deep real estate expertise, we design every project to maximize your 
       <label style="display:block;margin-top:8px"><input id="speedRange" type="range" min="0" max="1" step="0.01" value="0.2"></label>
     </div>
   </main>
+
+  <!-- THREE BRANCHES -->
+  <section class="section" id="branches" aria-labelledby="branches-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">What we do</span>
+        <h2 id="branches-title">One ConTech company. Three branches.</h2>
+        <p>13rinda Inc. combines hands-on construction, engineering expertise and real estate development, so each side of the business makes the others stronger.</p>
+      </div>
+
+      <div class="branches">
+
+        <article class="branch" id="construction">
+          <span class="branch__num">01</span>
+          <div class="branch__icon"><i class="bi bi-hammer"></i></div>
+          <h3>Construction &amp; Renovation</h3>
+          <div class="tag">RBQ-Licensed General Contractor · RBQ # 5862-8967</div>
+          <p>Hands-on renovation and general contracting, backed by permits, insurance and an engineer’s approach to problem-solving.</p>
+          <ul>
+            <li><i class="bi bi-check2-circle"></i> Bathroom, basement and full-home renovations</li>
+            <li><i class="bi bi-check2-circle"></i> General contracting under our RBQ licence</li>
+            <li><i class="bi bi-check2-circle"></i> Renovations designed to add value for rent or for sale</li>
+          </ul>
+          <a class="branch__link" href="renovation.html">See our renovations <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="branch" id="engineering">
+          <span class="branch__num">02</span>
+          <div class="branch__icon"><i class="bi bi-cpu"></i></div>
+          <h3>Engineering &amp; Technology Consulting</h3>
+          <div class="tag">Software Engineering · AI · Data Science</div>
+          <p>Our consulting branch provides software engineering and AI expertise on a contract basis to technology and education companies.</p>
+          <ul>
+            <li><i class="bi bi-check2-circle"></i> Software engineering contracting</li>
+            <li><i class="bi bi-check2-circle"></i> AI model training, evaluation and data science consulting</li>
+            <li><i class="bi bi-check2-circle"></i> Generative AI instruction and technical education</li>
+          </ul>
+          <a class="branch__link" href="contact.html">Work with us <i class="bi bi-arrow-right"></i></a>
+        </article>
+
+        <article class="branch" id="development">
+          <span class="branch__num">03</span>
+          <div class="branch__icon"><i class="bi bi-buildings"></i></div>
+          <h3>Real Estate Development &amp; Building Management</h3>
+          <div class="tag">Development · 13lacksheep · Condai</div>
+          <p>We acquire, develop and manage unique properties, and support condominium syndicates with transparent, well-run building management.</p>
+          <ul>
+            <li><i class="bi bi-check2-circle"></i> Property acquisition and development</li>
+            <li><i class="bi bi-check2-circle"></i> Building and condominium management</li>
+          </ul>
+          <div class="ventures">
+            <a class="venture" href="https://www.13lacksheep.com" target="_blank" rel="noopener noreferrer">
+              <strong>13lacksheep <i class="bi bi-box-arrow-up-right"></i></strong>
+              <span>Unique real estate and luxury rentals</span>
+            </a>
+            <a class="venture" href="https://www.condai.ca" target="_blank" rel="noopener noreferrer">
+              <strong>Condai <i class="bi bi-box-arrow-up-right"></i></strong>
+              <span>Condominium governance software as a service · condai.ca</span>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW THE BRANCHES CONNECT -->
+  <section class="section section--alt" aria-labelledby="contech-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Why ConTech</span>
+        <h2 id="contech-title">Where construction meets engineering</h2>
+        <p>Most contractors don’t write software, and most engineers don’t swing a hammer. We do both, and the branches feed each other.</p>
+      </div>
+
+      <div class="flow">
+        <div class="flow__item">
+          <h4><i class="bi bi-tools"></i>Built on the job site</h4>
+          <p>Our renovation work gives us first-hand knowledge of real construction problems: budgets, timelines, permits and quality.</p>
+        </div>
+        <div class="flow__item">
+          <h4><i class="bi bi-code-slash"></i>Solved with engineering</h4>
+          <p>Our software engineering and AI experience turns those problems into smarter tools, from AI renovation mockups to data-driven decisions.</p>
+        </div>
+        <div class="flow__item">
+          <h4><i class="bi bi-graph-up-arrow"></i>Proven in our own properties</h4>
+          <p>Every approach is tested on our own developments and rentals first, so clients get methods that already work.</p>
+        </div>
+      </div>
+
+      <div class="cta-band">
+        <h3>Have a project in mind?</h3>
+        <p>Whether it’s a renovation, an engineering contract or a property, let’s talk.</p>
+        <div class="cta-row">
+          <a class="btn" href="renovation.html#get-started">Get a renovation quote</a>
+          <a class="btn btn--ghost" href="contact.html">Contact us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div><strong>13rinda Inc.</strong> · Construction Technology · RBQ # 5862-8967</div>
+      <div>Email: <a href="mailto:info@13rindainc.com">info@13rindainc.com</a></div>
+      <div>© Copyright <strong>13rinda Inc.</strong> All Rights Reserved</div>
+    </div>
+  </footer>
 
   <script>
     // NAVBAR MOBILE TOGGLE
@@ -513,11 +685,11 @@ Drawing on deep real estate expertise, we design every project to maximize your 
       window.addEventListener('touchmove',e=>{ const t=e.touches[0]; mouse.x=t.clientX; mouse.y=t.clientY; });
       document.getElementById('densRange').addEventListener('input',(e)=>{ cfg.nodeCount=Number(e.target.value); createNodes(cfg.nodeCount); });
       document.getElementById('speedRange').addEventListener('input',(e)=>{ cfg.speed=Number(e.target.value); });
-      document.getElementById('demoBtn').addEventListener('click',()=>{
-        nodes.forEach(n=>{ n.vx += (Math.random()-0.5)*6; n.vy += (Math.random()-0.5)*6; });
-        const bg=document.getElementById('heroBg'); bg.style.transform='scale(1.03)';
-        setTimeout(()=>bg.style.transform='scale(1)',700);
-      });
+      // solid header after scrolling
+      const header=document.getElementById('header');
+      const onScroll=()=>header.classList.toggle('scrolled', window.scrollY>40);
+      window.addEventListener('scroll', onScroll, {passive:true});
+      onScroll();
     }
 
     (function init(){ resize(); createNodes(cfg.nodeCount); attachEvents(); requestAnimationFrame(tick); })();
