@@ -6,33 +6,35 @@
 * License: https://bootstrapmade.com/license/
 */
 
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+
 /*--------------------------------------------------------------
 # Font & Color Variables
 # Help: https://bootstrapmade.com/color-system/
 --------------------------------------------------------------*/
 /* Fonts */
 :root {
-  --default-font: "Open Sans",  system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --heading-font: "Roboto",  sans-serif;
-  --nav-font: "Poppins",  sans-serif;
+  --default-font: "Inter",  system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --heading-font: "Inter",  sans-serif;
+  --nav-font: "Inter",  sans-serif;
 }
 
 /* Global Colors - The following color variables are used throughout the website. Updating them here will change the color scheme of the entire website */
 :root { 
-  --background-color: #ffffff; /* Background color for the entire website, including individual sections */
-  --default-color: #364d59; /* Default color used for the majority of the text content across the entire website */
-  --heading-color: #52565e; /* Color for headings, subheadings and title throughout the website */
-  --accent-color: #feb900; /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
-  --contrast-color: #ffffff; /* The contrast color is used for elements when the background color is one of the heading, accent, or default colors. Its purpose is to ensure proper contrast and readability when placed over these more dominant colors */
+  --background-color: #0b1020; /* Background color for the entire website, including individual sections */
+  --default-color: #b8c1d9; /* Default color used for the majority of the text content across the entire website */
+  --heading-color: #ffffff; /* Color for headings, subheadings and title throughout the website */
+  --accent-color: #00d3ff; /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
+  --contrast-color: #05101f; /* The contrast color is used for elements when the background color is one of the heading, accent, or default colors. Its purpose is to ensure proper contrast and readability when placed over these more dominant colors */
 }
 
 /* Nav Menu Colors - The following color variables are used specifically for the navigation menu. They are separate from the global colors to allow for more customization options */
 :root {
-  --nav-color: rgba(255, 255, 255, 0.55);  /* The default color of the main navmenu links */
-  --nav-hover-color: #ffffff; /* Applied to main navmenu links when they are hovered over or active */
-  --nav-dropdown-background-color: #ffffff; /* Used as the background color for dropdown items that appear when hovering over primary navigation items */
-  --nav-dropdown-color: #212529; /* Used for navigation links of the dropdown items in the navigation menu. */
-  --nav-dropdown-hover-color: #feb900; /* Similar to --nav-hover-color, this color is applied to dropdown navigation links when they are hovered over. */
+  --nav-color: #ffffff;  /* The default color of the main navmenu links */
+  --nav-hover-color: #00d3ff; /* Applied to main navmenu links when they are hovered over or active */
+  --nav-dropdown-background-color: #121a33; /* Used as the background color for dropdown items that appear when hovering over primary navigation items */
+  --nav-dropdown-color: #ffffff; /* Used for navigation links of the dropdown items in the navigation menu. */
+  --nav-dropdown-hover-color: #00d3ff; /* Similar to --nav-hover-color, this color is applied to dropdown navigation links when they are hovered over. */
 }
 
 /* Smooth scroll */
@@ -2900,4 +2902,97 @@ section,
   padding-left: 5px;
   color: color-mix(in srgb, var(--default-color), transparent 60%);
   font-size: 14px;
+}
+
+/*--------------------------------------------------------------
+# 13rinda Inc. site theme
+# Matches the home page: dark navy, cyan/purple accents, Inter.
+# The home page (index.html) and client-portal.html repeat the
+# header and footer rules below in their own <style> blocks.
+--------------------------------------------------------------*/
+:root {
+  --accent-2: #6f6cff;
+  --muted-color: #9aa4bf;
+  --surface-color: #121a33;
+  --line-color: rgba(255, 255, 255, 0.08);
+}
+
+::selection { background: rgba(0, 211, 255, 0.3); color: #fff; }
+
+/* Header */
+.header {
+  padding: 0;
+  height: 70px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.scrolled .header {
+  --background-color: rgba(11, 16, 32, 0.92);
+  --heading-color: #ffffff;
+  --nav-color: #ffffff;
+  --nav-hover-color: #00d3ff;
+  backdrop-filter: blur(8px);
+  box-shadow: none;
+}
+.header .logo h1 { font-size: 1.2rem; font-weight: 800; }
+.header .logo span { font-size: 1.2rem; font-weight: 800; color: var(--accent-color); font-family: var(--heading-font); }
+.header .logo .logo-text > div { display: flex; align-items: baseline; }
+.header .logo .logo-rbq { margin-top: 3px; font-family: var(--default-font); font-weight: 600; color: var(--muted-color); }
+
+@media (min-width: 1200px) {
+  .navmenu > ul > li { padding: 15px 12px; }
+  .navmenu a,
+  .navmenu a:focus { font-size: 15px; font-weight: 600; text-transform: none; }
+  .navmenu > ul > li > a:before { display: none; }
+}
+@media (max-width: 1199px) {
+  .navmenu ul { border-color: var(--line-color); }
+  .navmenu a:hover, .navmenu .active, .navmenu .active:focus { color: var(--accent-color); }
+}
+
+/* Page title banner */
+.page-title { --heading-color: #ffffff; --default-color: #ffffff; }
+.page-title h1 { font-weight: 800; }
+.page-title .breadcrumbs ol li + li::before { color: var(--muted-color); }
+
+/* Buttons that sit on the accent colour use the home page gradient */
+.btn-get-started,
+.php-email-form button[type=submit],
+.cta-btn {
+  background: linear-gradient(90deg, var(--accent-color), var(--accent-2)) !important;
+  color: var(--contrast-color) !important;
+  font-weight: 700 !important;
+  border-radius: 10px;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--line-color);
+  background: var(--background-color);
+  padding: 40px 24px 28px;
+  color: var(--muted-color);
+  font-family: var(--default-font);
+  font-size: 14px;
+}
+.site-footer__wrap {
+  max-width: 1116px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 48px;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.site-footer__logo { color: #fff; font-weight: 800; font-size: 1.2rem; text-decoration: none; }
+.site-footer__logo span { color: var(--accent-color); }
+.site-footer__brand p { margin: 6px 0 0; }
+.site-footer__contact { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+.site-footer__contact a { color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+.site-footer__contact a i { color: var(--accent-color); }
+.site-footer__contact a:hover { color: var(--accent-color); }
+.site-footer__copy {
+  max-width: 1116px;
+  margin: 28px auto 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-color);
+  font-size: 13px;
 }
