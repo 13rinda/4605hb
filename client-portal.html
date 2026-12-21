@@ -25,6 +25,7 @@
       --header-height:70px;
     }
     *{box-sizing:border-box}
+    [hidden]{display:none!important}
     html,body{margin:0;font-family:Inter,system-ui,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:#fff}
     a{color:var(--accent)}
 
@@ -105,6 +106,125 @@
     .quote{border-radius:10px;background:#fff;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,0.5)}
     .actions{display:flex;gap:10px;flex-wrap:wrap}
     .btn-sm{width:auto;padding:9px 16px;font-size:14px;border-radius:10px}
+
+    /* TABS */
+    .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px;padding:5px;border-radius:14px;background:var(--glass);border:1px solid var(--line);width:max-content;max-width:100%}
+    .tabs button{border:0;background:none;color:var(--muted);font:inherit;font-weight:600;font-size:14px;padding:9px 14px;border-radius:10px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+    .tabs button.on{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#05101f}
+    .tabs button:not(.on):hover{color:#fff}
+    .vault.wide{max-width:1120px}
+    .panel-card{border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,0.07),rgba(255,255,255,0.03));border:1px solid rgba(255,255,255,0.12);padding:24px}
+    .muted{color:var(--muted)}
+    .chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:600;background:rgba(255,255,255,0.07);border:1px solid var(--line);color:#d7dcec;white-space:nowrap}
+    .chip.ok{color:var(--ok);border-color:rgba(47,210,122,0.35);background:rgba(47,210,122,0.08)}
+    .chip.no{color:#ffb35c;border-color:rgba(255,179,92,0.35);background:rgba(255,179,92,0.08)}
+    .chip.best{color:#05101f;background:var(--ok);border-color:var(--ok)}
+
+    /* MATERIALS ESTIMATOR (client shopping list) */
+    .mat-head{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:start;margin-bottom:18px}
+    .mat-head h3{margin:10px 0 8px;font-size:24px}
+    .mat-head p{margin:0 0 10px;color:var(--muted);line-height:1.6;font-size:14.5px}
+    .mat-sum{position:sticky;top:calc(var(--header-height) + 12px)}
+    .mat-sum .big{font-size:30px;font-weight:800;letter-spacing:-.5px;margin:2px 0 10px}
+    .mat-sum table{width:100%;border-collapse:collapse;font-size:13.5px}
+    .mat-sum td{padding:4px 0;color:var(--muted)} .mat-sum td:last-child{text-align:right;color:#fff;font-variant-numeric:tabular-nums}
+    .mat-sum tr.t td{border-top:1px solid var(--line);padding-top:8px;font-weight:800;color:#fff}
+    .bar{height:8px;border-radius:99px;background:rgba(255,255,255,0.08);overflow:hidden;margin:12px 0 6px}
+    .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),var(--accent));width:0;transition:width .3s}
+    .mat-sum .row-btns{display:flex;gap:8px;margin-top:14px}
+    .mat-sum .row-btns .ghost{flex:1;justify-content:center;padding:8px 10px;font-size:13px}
+    .mat-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:4px 0 14px}
+    .mat-tools input[type=search]{flex:1;min-width:200px;padding:11px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:rgba(5,8,18,0.6);color:#fff;font:inherit;font-size:14px;outline:none}
+    .mat-tools input[type=search]:focus{border-color:var(--accent)}
+    .mat-tools label{margin:0;display:inline-flex;gap:8px;align-items:center;color:var(--muted);font-weight:500;cursor:pointer}
+    .mat-group{margin:0 0 18px}
+    .mat-group h4{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px;font-size:15px;letter-spacing:.3px}
+    .mat-group h4 span{color:var(--muted);font-weight:600;font-size:13px}
+    .mat-row{display:grid;grid-template-columns:26px 64px 1fr 118px 112px;gap:14px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid var(--line);margin-bottom:8px;transition:opacity .2s,background .2s}
+    .mat-row.got{opacity:.55;background:rgba(47,210,122,0.06)}
+    .mat-row.got .info b{text-decoration:line-through}
+    .mat-row input[type=checkbox]{width:20px;height:20px;accent-color:var(--ok);cursor:pointer}
+    .mat-row img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:10px}
+    .mat-row .noimg{width:64px;height:64px;border-radius:10px;background:rgba(255,255,255,0.06);display:grid;place-items:center;font-size:24px;color:var(--muted)}
+    .mat-row .info b{display:block;font-size:14.5px;margin-bottom:3px}
+    .mat-row .info a{color:var(--muted);font-size:12.5px;text-decoration:none;display:block;margin-bottom:6px;line-height:1.35}
+    .mat-row .info a:hover{color:var(--accent)}
+    .mat-row .chips{display:flex;gap:6px;flex-wrap:wrap}
+    .stepper{display:flex;align-items:center;border:1px solid rgba(255,255,255,0.16);border-radius:10px;overflow:hidden}
+    .stepper button{width:32px;height:34px;border:0;background:rgba(255,255,255,0.06);color:#fff;font-size:17px;cursor:pointer}
+    .stepper button:hover{background:rgba(0,211,255,0.18)}
+    .stepper input{width:100%;min-width:0;height:34px;border:0;background:transparent;color:#fff;text-align:center;font:inherit;font-weight:700;-moz-appearance:textfield}
+    .stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+    .mat-row .money{text-align:right;font-variant-numeric:tabular-nums}
+    .mat-row .money b{display:block;font-size:15px}
+    .mat-row .money small{color:var(--muted);font-size:12px}
+    .fine{color:var(--muted);font-size:12px;line-height:1.5;margin-top:10px}
+
+    /* MASTER DASHBOARD */
+    .m-hero{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+    .m-hero h3{margin:10px 0 4px;font-size:26px}
+    .m-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+    .m-card{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;font:inherit;color:#fff;cursor:pointer;border-radius:18px;padding:20px;background:linear-gradient(160deg,rgba(0,211,255,0.10),rgba(111,108,255,0.10));border:1px solid rgba(255,255,255,0.14);transition:transform .15s,border-color .15s}
+    .m-card:hover{transform:translateY(-2px);border-color:var(--accent)}
+    .m-card .no{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.5px}
+    .m-card h4{margin:6px 0 4px;font-size:17px}
+    .m-card p{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.45}
+    .m-card .kv{display:flex;justify-content:space-between;gap:14px;font-size:13.5px;padding:5px 0;border-top:1px solid var(--line)}
+    .m-card .kv span{color:var(--muted);white-space:nowrap} .m-card .kv b{font-variant-numeric:tabular-nums;text-align:right}
+    .m-card .pw{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#d7dcec}
+    .cmp-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+    .kpi{border-radius:14px;padding:14px 16px;border:1px solid var(--line);background:rgba(255,255,255,0.04)}
+    .kpi small{display:block;color:var(--muted);font-size:12px;font-weight:600}
+    .kpi b{display:block;font-size:22px;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+    .kpi span{font-size:12px;color:var(--muted)}
+    .kpi.hd{border-color:rgba(255,140,0,0.45);background:rgba(255,140,0,0.08)}
+    .kpi.cn{border-color:rgba(255,77,77,0.45);background:rgba(255,77,77,0.08)}
+    .kpi.mix{border-color:rgba(47,210,122,0.5);background:rgba(47,210,122,0.08)}
+    .kpi.save{background:linear-gradient(135deg,rgba(47,210,122,0.25),rgba(0,211,255,0.18));border-color:rgba(47,210,122,0.6)}
+    .cmp{width:100%;border-collapse:collapse;font-size:13.5px}
+    .cmp th{background:#121831;text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);padding:10px;border-bottom:1px solid var(--line);z-index:1}
+    .cmp td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+    .cmp td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .cmp tr.g td{background:rgba(255,255,255,0.04);font-weight:700;color:var(--accent);font-size:12.5px;letter-spacing:.5px;text-transform:uppercase}
+    .cmp .pn{display:block;color:var(--muted);font-size:12px;margin-top:3px;line-height:1.35}
+    .cmp .pn a{color:var(--muted)} .cmp .pn a:hover{color:var(--accent)}
+    .cmp td.win{color:var(--ok);font-weight:700}
+    .cmp td.miss{color:#ffb35c;font-style:italic}
+    .cmp tfoot td{font-weight:800;border-top:2px solid rgba(255,255,255,0.2);font-size:14px}
+    .margin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+    .mg{border-radius:16px;padding:18px;border:1px solid var(--line);background:rgba(255,255,255,0.04)}
+    .mg h5{margin:0 0 10px;font-size:14px}
+    .mg .kv{display:flex;justify-content:space-between;font-size:13.5px;padding:5px 0;color:var(--muted)}
+    .mg .kv b{color:#fff;font-variant-numeric:tabular-nums}
+    .mg .res{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:20px;font-weight:800}
+    .pos{color:var(--ok)} .neg{color:var(--danger)}
+    .loading{padding:40px;text-align:center;color:var(--muted)}
+
+    @media (max-width:860px){
+      .mat-head,.cmp-kpis,.margin-grid{grid-template-columns:minmax(0,1fr)}
+      .mat-head>*,.mat-row>*{min-width:0}
+      .mat-sum{position:static}
+      .mat-row{grid-template-columns:24px 52px minmax(0,1fr)}
+      .mat-row .noimg{width:52px;height:52px}
+      .mat-tools label{white-space:normal}
+      .mat-row img{width:52px;height:52px}
+      .mat-row .stepper{grid-column:1 / 3}
+      .cmp .hide-sm{display:none}
+    }
+    @media print{
+      .header,.site-footer,.vault-bar,.tabs,.mat-tools,.mat-sum .row-btns,.stepper button,.portal::before{display:none!important}
+      html,body,.portal{background:#fff!important;color:#000!important}
+      .portal{padding:0}
+      .panel-card,.mat-row,.kpi,.mg{background:#fff!important;border-color:#ccc!important;color:#000}
+      .mat-row{break-inside:avoid;grid-template-columns:22px 48px 1fr 70px 100px}
+      .mat-row img{width:48px;height:48px}
+      .mat-row .info a,.mat-head p,.muted,.mat-row .money small,.fine{color:#444!important}
+      .stepper{border:0} .stepper input{color:#000}
+      .mat-sum{position:static}
+      .mat-sum td,.mat-sum td:last-child,.mat-sum tr.t td{color:#000}
+      .chip{color:#000!important;background:#fff!important;border-color:#999!important}
+      .eyebrow{color:#000;border-color:#999;background:#fff}
+    }
 
     /* FOOTER (same as assets/css/main.css "Footer") */
     .site-footer{border-top:1px solid rgba(255,255,255,0.08);background:var(--bg);padding:40px 24px 28px;color:var(--muted);font-size:14px}
@@ -198,11 +318,14 @@
         <div class="vault-bar">
           <span class="unlocked"><i class="bi bi-unlock-fill"></i> Securely unlocked</span>
           <div class="actions">
+            <button class="ghost" id="back" type="button" hidden><i class="bi bi-grid-fill"></i> All quotes</button>
             <button class="btn btn-sm" id="download" type="button" hidden><i class="bi bi-file-earmark-arrow-down-fill"></i> Download PDF</button>
             <button class="ghost" id="logout" type="button"><i class="bi bi-box-arrow-right"></i> Lock portal</button>
           </div>
         </div>
+        <div class="tabs" id="tabs" role="tablist" hidden></div>
         <article class="quote" id="quote"></article>
+        <div id="panel" hidden></div>
       </section>
 
     </div>
@@ -242,9 +365,15 @@
   },
   {
     "iter": 600000,
-    "salt": "PHv4MzGaLcSsK0iVsFw1rw==",
-    "iv": "0Aydz2bvz1z77QPz",
-    "data": "Wl/ZG3RaFohh2yUMylZhd4c/dtC2Ho0XhqAVCyZ2hQcUxNmDie+G+lXn7IFfSAxZp3bV5eAEV8wx7io="
+    "salt": "TVemz8uzCSCrak4HKO6+/Q==",
+    "iv": "fUw0iMwgDlNLg8td",
+    "data": "BozwNNdWws4jF2HfpRbpBAZ0dtWf6tv49/7huKw+6el/KE25g0qCzohwIoMviEtxqWg5fR/HhahUk5Q="
+  },
+  {
+    "iter": 600000,
+    "salt": "hQhXYJxzBSsEMq6IzcSQ3Q==",
+    "iv": "XfJRZHxS1esOEuar",
+    "data": "icK5vjprGO24+lGDMQYSH1xLomZpGn5jmRJ2jC8dvE3GAVkDCGrlKfApylzfUBRsoUhx8PBMY3KUfXc="
   }
 ]/*VAULT_END*/;
 
@@ -272,7 +401,267 @@
       return null;
     }
 
-    let failures = 0, current = null;
+    // ---------- helpers ----------
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const safeUrl = (u) => (/^https:\/\//.test(u || '') ? u : '#');
+    const money = (v) => (Math.round(v * 100) / 100).toLocaleString('en-CA', { style: 'currency', currency: 'CAD' });
+    const GST = 0.05, QST = 0.09975;
+    const withTax = (v) => v + Math.round(v * GST * 100) / 100 + Math.round(v * QST * 100) / 100;
+
+    let failures = 0, current = null, master = null;
+
+    function setTabs(list) {
+      const tabs = $('tabs');
+      tabs.hidden = list.length < 2;
+      tabs.innerHTML = list.map((t, i) => `<button type="button" role="tab" data-i="${i}"><i class="bi ${t.icon}"></i> ${esc(t.label)}</button>`).join('');
+      const show = (i) => {
+        [...tabs.children].forEach((b, j) => b.classList.toggle('on', i === j));
+        const t = list[i];
+        $('quote').hidden = t.id !== 'quote';
+        $('panel').hidden = t.id === 'quote';
+        $('download').hidden = !(t.id === 'quote' && current && current.pdf);
+        if (t.id !== 'quote') { $('panel').innerHTML = ''; t.render($('panel')); }
+      };
+      tabs.onclick = (e) => { const b = e.target.closest('button'); if (b) show(+b.dataset.i); };
+      show(0);
+    }
+
+    function openQuote(result, extra = []) {
+      current = result;
+      $('quote').innerHTML = result.html;
+      const list = [{ id: 'quote', label: 'Quotation', icon: 'bi-file-earmark-text' }];
+      if (result.materials) list.push({ id: 'mat', label: 'Materials estimator', icon: 'bi-cart-check', render: (p) => renderShopping(p, result.materials) });
+      setTabs(list.concat(extra));
+    }
+
+    // ---------- client: interactive Home Depot shopping list ----------
+    function renderShopping(root, m) {
+      const key = 'mat:' + m.quote;
+      let st; try { st = JSON.parse(localStorage.getItem(key)) || {}; } catch { st = {}; }
+      st.qty = st.qty || {}; st.got = st.got || {};
+      const save = () => { try { localStorage.setItem(key, JSON.stringify(st)); } catch {} };
+      m.items.forEach((it, i) => { it.id = i + ':' + it.sku; });
+      const qtyOf = (it) => (st.qty[it.id] ?? it.qty);
+      const groups = [...new Set(m.items.map((i) => i.group))];
+
+      root.innerHTML = `
+        <div class="mat-head">
+          <div>
+            <span class="eyebrow"><i class="bi bi-cart-check-fill"></i> Materials estimator</span>
+            <h3>${esc(m.title)}</h3>
+            <p>${esc(m.intro)}</p>
+            <span class="chip"><i class="bi bi-shop"></i> ${esc(m.store)}</span>
+            <span class="chip"><i class="bi bi-calendar3"></i> Prices as of ${esc(m.asOf)}</span>
+          </div>
+          <div class="panel-card mat-sum">
+            <small class="muted">Estimated materials total, incl. taxes</small>
+            <div class="big" id="mTotal"></div>
+            <table>
+              <tr><td>Subtotal</td><td id="mSub"></td></tr>
+              <tr><td>TPS / GST (5%)</td><td id="mGst"></td></tr>
+              <tr><td>TVQ / QST (9.975%)</td><td id="mQst"></td></tr>
+              <tr class="t"><td>Still to buy</td><td id="mLeft"></td></tr>
+            </table>
+            <div class="bar"><i id="mBar"></i></div>
+            <small class="muted" id="mCount"></small>
+            <div class="row-btns">
+              <button class="ghost" type="button" id="mPrint"><i class="bi bi-printer"></i> Print list</button>
+              <button class="ghost" type="button" id="mReset"><i class="bi bi-arrow-counterclockwise"></i> Reset</button>
+            </div>
+          </div>
+        </div>
+        <div class="mat-tools">
+          <input type="search" id="mFind" placeholder="Search the list (e.g. tile, toilet, drywall)">
+          <label><input type="checkbox" id="mHide"> Hide items I already have</label>
+        </div>
+        <div id="mList">${groups.map((g) => `
+          <section class="mat-group" data-g="${esc(g)}">
+            <h4>${esc(g)} <span data-gsum></span></h4>
+            ${m.items.filter((i) => i.group === g).map((it) => `
+            <div class="mat-row" data-id="${esc(it.id)}" data-text="${esc((it.item + ' ' + it.name).toLowerCase())}">
+              <input type="checkbox" aria-label="I have this item" data-got>
+              <img src="${esc(safeUrl(it.image))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;noimg&quot;><i class=&quot;bi bi-box-seam&quot;></i></div>'">
+              <div class="info">
+                <b>${esc(it.item)}</b>
+                <a href="${esc(safeUrl(it.link))}" target="_blank" rel="noopener noreferrer">${esc(it.name)} <i class="bi bi-box-arrow-up-right"></i></a>
+                <div class="chips">
+                  ${it.aisle ? `<span class="chip"><i class="bi bi-signpost-2"></i> ${esc(it.aisle)}</span>` : ''}
+                  <span class="chip ${it.inStock ? 'ok' : 'no'}">${it.inStock ? 'In stock at this store' : 'Order online / other store'}</span>
+                </div>
+              </div>
+              <div class="stepper"><button type="button" data-d="-1" aria-label="Less">−</button><input type="number" min="0" inputmode="numeric" data-q aria-label="Quantity"><button type="button" data-d="1" aria-label="More">+</button></div>
+              <div class="money"><b data-line></b><small>${money(it.price)} each</small></div>
+            </div>`).join('')}
+          </section>`).join('')}
+        </div>
+        <p class="fine">Prices are Home Depot shelf prices for one Montréal store on the date shown and can change. Quantities are estimates for this project; check sizes and finishes before you buy.</p>`;
+
+      const byId = Object.fromEntries(m.items.map((i) => [i.id, i]));
+      const refresh = () => {
+        let sub = 0, left = 0, got = 0;
+        root.querySelectorAll('.mat-row').forEach((row) => {
+          const it = byId[row.dataset.id], q = qtyOf(it), line = q * it.price, has = !!st.got[it.id];
+          row.querySelector('[data-q]').value = q;
+          row.querySelector('[data-line]').textContent = money(line);
+          row.querySelector('[data-got]').checked = has;
+          row.classList.toggle('got', has);
+          sub += line; if (has) got++; else left += line;
+        });
+        root.querySelectorAll('.mat-group').forEach((g) => {
+          const t = [...g.querySelectorAll('.mat-row')].reduce((a, r) => a + qtyOf(byId[r.dataset.id]) * byId[r.dataset.id].price, 0);
+          g.querySelector('[data-gsum]').textContent = money(t);
+        });
+        const gst = Math.round(sub * GST * 100) / 100, qst = Math.round(sub * QST * 100) / 100;
+        $('mSub').textContent = money(sub); $('mGst').textContent = money(gst); $('mQst').textContent = money(qst);
+        $('mTotal').textContent = money(sub + gst + qst); $('mLeft').textContent = money(withTax(left));
+        $('mCount').textContent = `${got} of ${m.items.length} items ticked off`;
+        $('mBar').style.width = (100 * got / m.items.length) + '%';
+        filter();
+      };
+      const filter = () => {
+        const q = $('mFind').value.trim().toLowerCase(), hide = $('mHide').checked;
+        root.querySelectorAll('.mat-group').forEach((g) => {
+          let any = false;
+          g.querySelectorAll('.mat-row').forEach((r) => {
+            const show = (!q || r.dataset.text.includes(q)) && !(hide && st.got[r.dataset.id]);
+            r.hidden = !show; any = any || show;
+          });
+          g.hidden = !any;
+        });
+      };
+      root.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-d]'); if (!b) return;
+        const id = b.closest('.mat-row').dataset.id;
+        st.qty[id] = Math.max(0, qtyOf(byId[id]) + +b.dataset.d); save(); refresh();
+      });
+      root.addEventListener('change', (e) => {
+        const row = e.target.closest('.mat-row'); if (!row) return;
+        const id = row.dataset.id;
+        if (e.target.matches('[data-got]')) st.got[id] = e.target.checked;
+        if (e.target.matches('[data-q]')) st.qty[id] = Math.max(0, Math.floor(+e.target.value || 0));
+        save(); refresh();
+      });
+      $('mFind').addEventListener('input', filter);
+      $('mHide').addEventListener('change', filter);
+      $('mPrint').addEventListener('click', () => window.print());
+      $('mReset').addEventListener('click', () => { st.qty = {}; st.got = {}; save(); refresh(); });
+      refresh();
+    }
+
+    // ---------- master dashboard ----------
+    function basket(items) {
+      // Home Depot only, Canac (with Home Depot for what Canac doesn't carry), and the cheapest mix per item.
+      let hd = 0, cn = 0, cnMissing = 0, mix = 0, cnOnly = 0, mixCanac = 0;
+      for (const r of items) {
+        const h = r.homedepot ? r.homedepot.total : null, c = r.canac ? r.canac.total : null;
+        if (h != null) hd += h;
+        if (c != null) { cn += c; cnOnly += c; } else if (h != null) { cn += h; cnMissing++; }
+        const best = Math.min(h ?? Infinity, c ?? Infinity); mix += best;
+        if (c != null && c === best) mixCanac++;
+      }
+      return { hd, cn, cnOnly, cnMissing, mix, mixCanac, n: items.length };
+    }
+
+    function renderDashboard() {
+      current = null;
+      $('quote').hidden = true; $('quote').innerHTML = ''; $('tabs').hidden = true; $('download').hidden = true; $('back').hidden = true;
+      $('panel').hidden = false;
+      $('panel').innerHTML = `
+        <div class="m-hero">
+          <div><span class="eyebrow"><i class="bi bi-person-badge-fill"></i> Master view — only you can see this</span>
+          <h3>All client quotes</h3><p class="muted" style="margin:0">Open a quote to see it as the client does, plus Home Depot vs Canac material costs and your margin.</p></div>
+        </div>
+        <div class="m-grid">${master.quotes.map((q, i) => {
+          const b = q.materials ? basket(q.materials.items) : null;
+          return `<button class="m-card" type="button" data-i="${i}">
+            <div class="no">${esc(q.quote)} · <span class="pw">password: ${esc(q.password)}</span></div>
+            <h4>${esc(q.project)}</h4>
+            <p>${esc(q.client)}<br>${esc(q.location)}</p>
+            <div class="kv"><span>Contract</span><b>${esc(q.contract)}</b></div>
+            ${(q.options || [{ name: 'Total incl. taxes', total: q.total }]).map((o) => `<div class="kv"><span>${esc(o.name)}</span><b>${money(o.total)}</b></div>`).join('')}
+            ${b ? `<div class="kv"><span>Materials: Home Depot</span><b>${money(b.hd)}</b></div>
+                   <div class="kv"><span>Materials: best mix</span><b class="pos">${money(b.mix)}</b></div>`
+                : `<div class="kv"><span>Material comparison</span><b class="muted">not built yet</b></div>`}
+          </button>`; }).join('')}
+        </div>`;
+      $('panel').querySelectorAll('.m-card').forEach((c) => c.addEventListener('click', () => openMasterQuote(master.quotes[+c.dataset.i])));
+    }
+
+    async function openMasterQuote(q) {
+      $('panel').hidden = false; $('quote').hidden = true; $('tabs').hidden = true;
+      $('panel').innerHTML = `<div class="loading"><i class="bi bi-hourglass-split"></i> Unlocking ${esc(q.quote)}…</div>`;
+      let result;
+      try { result = await tryUnlock(q.password); } catch (e) { result = null; }
+      $('back').hidden = false;
+      if (!result) { $('panel').innerHTML = `<div class="loading">Could not open ${esc(q.quote)} with its saved password.</div>`; return; }
+      const extra = [];
+      if (q.materials) {
+        extra.push({ id: 'cmp', label: 'Canac vs Home Depot', icon: 'bi-arrow-left-right', render: (p) => renderCompare(p, q) });
+        if (q.allInclusive) extra.push({ id: 'margin', label: 'My margin', icon: 'bi-graph-up-arrow', render: (p) => renderMargin(p, q) });
+      }
+      openQuote(result, extra);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCompare(root, q) {
+      const m = q.materials, b = basket(m.items), groups = [...new Set(m.items.map((i) => i.group))];
+      const cell = (x) => x ? `<td class="n">${money(x.total)}<span class="pn">${x.qty} × ${money(x.price)}</span></td>` : `<td class="n miss">not carried</td>`;
+      const prod = (x) => x ? `<span class="pn"><a href="${esc(safeUrl(x.link))}" target="_blank" rel="noopener noreferrer">${esc(x.name)}</a>${x.inStock ? '' : ' · out of stock'}</span>` : '';
+      root.innerHTML = `
+        <div class="m-hero"><div><span class="eyebrow"><i class="bi bi-lock-fill"></i> Master only — clients never see this tab</span>
+          <h3>Canac vs Home Depot — ${esc(q.quote)}</h3>
+          <p class="muted" style="margin:0">${esc(m.stores.canac)} (prices ${esc(m.asOf.canac)}) vs ${esc(m.stores.homedepot)} (prices ${esc(m.asOf.homedepot)}). Before taxes.</p></div></div>
+        <div class="cmp-kpis">
+          <div class="kpi hd"><small>Home Depot only</small><b>${money(b.hd)}</b><span>all ${b.n} items</span></div>
+          <div class="kpi cn"><small>Canac first</small><b>${money(b.cn)}</b><span>${b.cnMissing ? `${b.cnMissing} item${b.cnMissing > 1 ? 's' : ''} Canac doesn't carry, priced at Home Depot` : 'every item at Canac'}</span></div>
+          <div class="kpi mix"><small>Best mix (cheapest per item)</small><b>${money(b.mix)}</b><span>${b.mixCanac} items at Canac, ${b.n - b.mixCanac} at Home Depot</span></div>
+          <div class="kpi save"><small>You save vs Home Depot only</small><b>${money(b.hd - b.mix)}</b><span>${(100 * (b.hd - b.mix) / b.hd).toFixed(0)}% less with the best mix</span></div>
+        </div>
+        <div class="panel-card" style="padding:0;overflow:auto">
+          <table class="cmp">
+            <thead><tr><th>Material</th><th class="n">Home Depot</th><th class="n">Canac</th><th class="n">Cheaper</th><th class="n hide-sm">Difference</th></tr></thead>
+            <tbody>${groups.map((g) => `<tr class="g"><td colspan="5">${esc(g)}</td></tr>` + m.items.filter((r) => r.group === g).map((r) => {
+              const h = r.homedepot, c = r.canac;
+              const win = h && c ? (c.total < h.total ? 'canac' : 'homedepot') : (h ? 'homedepot' : 'canac');
+              const diff = h && c ? Math.abs(h.total - c.total) : null;
+              return `<tr><td><b>${esc(r.item)}</b>${prod(h)}${prod(c)}</td>${cell(h)}${cell(c)}
+                <td class="n"><span class="chip ${win === 'canac' ? 'best' : ''}">${win === 'canac' ? 'Canac' : 'Home Depot'}</span></td>
+                <td class="n hide-sm ${diff ? 'win' : ''}">${diff != null ? money(diff) : '—'}</td></tr>`; }).join('')).join('')}
+            </tbody>
+            <tfoot><tr><td>Totals</td><td class="n">${money(b.hd)}</td><td class="n">${money(b.cnOnly)}<span class="pn">${b.n - b.cnMissing} items</span></td><td class="n">${money(b.mix)}</td><td class="n hide-sm win">${money(b.hd - b.mix)}</td></tr></tfoot>
+          </table>
+        </div>
+        <p class="fine">Products are matched by name from scraped catalogs; check sizes and finishes before ordering. Canac stock is for the Laval store, Home Depot stock for St-Henri.</p>`;
+    }
+
+    function renderMargin(root, q) {
+      const b = basket(q.materials.items), budget = q.allInclusive - q.labour;
+      const box = (title, cost, note) => {
+        const keep = budget - cost;
+        return `<div class="mg"><h5>${title}</h5>
+          <div class="kv"><span>Material budget in Option B</span><b>${money(budget)}</b></div>
+          <div class="kv"><span>Material cost</span><b>${money(cost)}</b></div>
+          <div class="kv"><span>${esc(note)}</span></div>
+          <div class="res ${keep >= 0 ? 'pos' : 'neg'}">${keep >= 0 ? 'You keep ' : 'You lose '}${money(Math.abs(keep))}</div></div>`;
+      };
+      root.innerHTML = `
+        <div class="m-hero"><div><span class="eyebrow"><i class="bi bi-lock-fill"></i> Master only</span>
+          <h3>My margin on ${esc(q.quote)} — all-inclusive option</h3>
+          <p class="muted" style="margin:0">All-inclusive price ${money(q.allInclusive)} − labour ${money(q.labour)} = <b style="color:#fff">${money(budget)}</b> left for materials, before taxes.</p></div></div>
+        <div class="margin-grid">
+          ${box('Buy everything at Home Depot', b.hd, `${b.n} items`)}
+          ${box('Buy at Canac first', b.cn, b.cnMissing ? `${b.cnMissing} items from Home Depot` : 'all at Canac')}
+          ${box('Best mix', b.mix, `${b.mixCanac} Canac · ${b.n - b.mixCanac} Home Depot`)}
+        </div>
+        <div class="panel-card">
+          <b>What this means</b>
+          <p class="muted" style="margin:8px 0 0;line-height:1.6">Buying with the best mix instead of Home Depot only saves <b style="color:#fff">${money(b.hd - b.mix)}</b> on this job.
+          ${budget - b.mix < 0 ? `Even with the best mix, materials cost <b class="neg">${money(b.mix - budget)}</b> more than the all-inclusive price leaves for them, so that money comes out of your labour.` : `With the best mix you keep <b class="pos">${money(budget - b.mix)}</b> on materials on top of your labour.`}
+          Prices are shelf prices before taxes (GST/QST you pay on business purchases is normally recoverable).</p>
+        </div>`;
+    }
+
+    // ---------- sign in / out ----------
     $('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = $('go'), label = btn.querySelector('span');
@@ -285,11 +674,10 @@
       }
       if (result) {
         failures = 0;
-        $('quote').innerHTML = result.html;
-        current = result;
-        $('download').hidden = !result.pdf;
         $('gate').style.display = 'none';
         $('vault').classList.add('open');
+        if (result.master) { master = result; $('vault').classList.add('wide'); renderDashboard(); }
+        else openQuote(result);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
         failures++;
@@ -317,12 +705,15 @@
       setTimeout(() => URL.revokeObjectURL(url), 10000);
     });
 
+    $('back').addEventListener('click', () => { if (master) renderDashboard(); });
+
     $('logout').addEventListener('click', () => {
-      current = null;
-      $('download').hidden = true;
-      $('quote').innerHTML = '';
+      current = null; master = null;
+      $('download').hidden = true; $('back').hidden = true; $('tabs').hidden = true;
+      $('quote').innerHTML = ''; $('quote').hidden = false;
+      $('panel').innerHTML = ''; $('panel').hidden = true;
       $('pw').value = '';
-      $('vault').classList.remove('open');
+      $('vault').classList.remove('open', 'wide');
       $('gate').style.display = '';
       $('pw').focus();
     });

@@ -2,7 +2,11 @@
 // Adds or replaces a client's quote in the client portal, unlocked only by that client's password.
 //
 // Usage:
-//   node tools/encrypt-quote.mjs <password> <path/to/quote.html> [path/to/quote.pdf]
+//   node tools/encrypt-quote.mjs <password> <path/to/quote.html> [path/to/quote.pdf] [--materials list.json]
+//   node tools/encrypt-quote.mjs <password> --payload master-payload.json
+//
+//   --materials adds the client's Home Depot shopping list (the "Materials estimator" tab).
+//   --payload encrypts a ready-made JSON file as-is (used for the master dashboard).
 //
 // Example:
 //   node tools/encrypt-quote.mjs canac ../13rinda-quotes/13R-2026-001/canac.html ../13rinda-quotes/13R-2026-001/13rinda-Quote-13R-2026-001.pdf
@@ -21,9 +25,13 @@ import { webcrypto as crypto } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { basename, dirname, join } from 'node:path';
 
-const [password, quotePath, pdfPath] = process.argv.slice(2);
-if (!password || !quotePath) {
-  console.error('Usage: node tools/encrypt-quote.mjs <password> <quote.html> [quote.pdf]');
+const args = process.argv.slice(2);
+const flag = (name) => { const i = args.indexOf(name); return i < 0 ? undefined : args.splice(i, 2)[1]; };
+const materialsPath = flag('--materials'), payloadPath = flag('--payload');
+const [password, quotePath, pdfPath] = args;
+if (!password || !(quotePath || payloadPath) || (quotePath && payloadPath)) {
+  console.error('Usage: node tools/encrypt-quote.mjs <password> <quote.html> [quote.pdf] [--materials list.json]\n' +
+                '       node tools/encrypt-quote.mjs <password> --payload file.json');
   process.exit(1);
 }
 
@@ -63,9 +71,10 @@ const key = await deriveKey(salt, ITERATIONS);
 
 // 1) the quote itself, in its own file
 const file = Buffer.from(crypto.getRandomValues(new Uint8Array(16))).toString('hex');
-const payload = JSON.stringify({
+const payload = payloadPath ? JSON.stringify(JSON.parse(readFileSync(payloadPath, 'utf8'))) : JSON.stringify({
   html: readFileSync(quotePath, 'utf8'),
   ...(pdfPath ? { pdf: b64(readFileSync(pdfPath)), pdfName: basename(pdfPath) } : {}),
+  ...(materialsPath ? { materials: JSON.parse(readFileSync(materialsPath, 'utf8')) } : {}),
 });
 const fiv = crypto.getRandomValues(new Uint8Array(12));
 const fct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: fiv }, key, enc.encode(payload));
